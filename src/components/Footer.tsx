@@ -176,7 +176,7 @@ export function Footer() {
         </div>
 
         <p className="ft__word" aria-hidden="true">
-          Power Seven
+          Power Seven Canvas
         </p>
 
         <div className="ft__bot">
