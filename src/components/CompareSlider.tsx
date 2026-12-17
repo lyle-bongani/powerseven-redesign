@@ -38,8 +38,9 @@ export function CompareSlider({
     const el = boxRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
+    if (!rect.width) return;
     const raw = ((clientX - rect.left) / rect.width) * 100;
-    setPct(Math.max(4, Math.min(96, Math.round(raw))));
+    setPct(Math.max(2, Math.min(98, Math.round(raw))));
   }, []);
 
   return (
@@ -70,11 +71,13 @@ export function CompareSlider({
 
       <div
         ref={boxRef}
-        className={`cmp rv${wide ? " cmp--wide" : ""}`}
-        style={{ ["--p" as string]: `${pct}%` }}
+        className={`cmp${wide ? " cmp--wide" : ""}`}
+        style={{ touchAction: "none" }}
         onPointerDown={(e) => {
           dragging.current = true;
-          (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId);
+          } catch {}
           updateFromX(e.clientX);
         }}
         onPointerMove={(e) => {
@@ -89,16 +92,18 @@ export function CompareSlider({
       >
         <img
           src="/img/truck-base.jpg"
-          alt="Original unbranded truck"
-          loading="lazy"
+          alt="Original unbranded white truck"
+          loading="eager"
           draggable={false}
         />
         <img
+          key={active.key}
           className="cmp__over"
           src={active.image}
           alt={active.alt}
-          loading="lazy"
+          loading="eager"
           draggable={false}
+          style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
         />
         <span className="ps-badge ps-badge--custom ps-on-photo">
           <Icon name="printer" size={14} />
@@ -107,7 +112,7 @@ export function CompareSlider({
         <span className="ps-badge ps-badge--plain ps-on-photo ps-on-photo--right">
           Original
         </span>
-        <div className="cmp__line">
+        <div className="cmp__line" style={{ left: `${pct}%`, zIndex: 3 }}>
           <button
             type="button"
             className="ps-btn ps-btn--light ps-btn--icon cmp__knob"
@@ -117,8 +122,8 @@ export function CompareSlider({
             aria-valuemax={100}
             aria-valuenow={pct}
             onKeyDown={(e) => {
-              if (e.key === "ArrowLeft") setPct((v) => Math.max(4, v - 5));
-              if (e.key === "ArrowRight") setPct((v) => Math.min(96, v + 5));
+              if (e.key === "ArrowLeft") setPct((v) => Math.max(2, v - 5));
+              if (e.key === "ArrowRight") setPct((v) => Math.min(98, v + 5));
             }}
           >
             <Icon name="move-horizontal" size={18} />
