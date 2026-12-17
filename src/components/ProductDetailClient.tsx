@@ -126,11 +126,12 @@ export function ProductDetailClient({ product: initialProduct }: { product: Prod
             <div
               style={{
                 position: "relative",
-                aspectRatio: "4 / 4.6",
+                aspectRatio: "4 / 3",
                 borderRadius: 20,
                 overflow: "hidden",
                 background: "var(--stone)",
                 border: "1px solid var(--line-soft)",
+                padding: 16,
               }}
             >
               <DriveImage
@@ -139,7 +140,7 @@ export function ProductDetailClient({ product: initialProduct }: { product: Prod
                 alt={product.name}
                 fallbackIcon={product.icon || "package"}
                 loading="eager"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
               {product.badge && (
                 <span className={`ps-badge ps-badge--${product.badge[0]} ps-on-photo`}>

@@ -175,11 +175,7 @@ export function Footer() {
           </form>
         </div>
 
-        <p className="ft__word" aria-hidden="true">
-          Power Seven Canvas
-        </p>
-
-        <div className="ft__bot">
+        <div className="ft__bot" style={{ marginTop: 40 }}>
           <p className="ft__l" style={{ fontSize: 13 }}>
             Product photos show typical finishes. Sizes, colours and branding are made to order and
             confirmed on your quote.

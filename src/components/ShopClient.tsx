@@ -124,10 +124,19 @@ export function ShopClient() {
     return list;
   }, [products, selectedCats, selectedFeatures, query, sort]);
 
+  const withPhotos = useMemo(
+    () => filtered.filter((p) => Boolean(getProductImageSrc(p))),
+    [filtered]
+  );
+  const withoutPhotos = useMemo(
+    () => filtered.filter((p) => !getProductImageSrc(p)),
+    [filtered]
+  );
+
   const perPage = cols === 4 ? 12 : 9;
-  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const totalPages = Math.max(1, Math.ceil(withPhotos.length / perPage));
   const safePage = Math.min(page, totalPages);
-  const pageItems = filtered.slice((safePage - 1) * perPage, safePage * perPage);
+  const pageItems = withPhotos.slice((safePage - 1) * perPage, safePage * perPage);
 
   const hasFilters =
     selectedCats.length > 0 ||
@@ -602,8 +611,9 @@ export function ShopClient() {
                 }}
               >
                 <p className="b-sm mut" style={{ margin: 0 }}>
-                  Showing {filtered.length === 0 ? 0 : (safePage - 1) * perPage + 1}–
-                  {Math.min(safePage * perPage, filtered.length)} of {filtered.length} products
+                  Showing {withPhotos.length === 0 ? 0 : (safePage - 1) * perPage + 1}–
+                  {Math.min(safePage * perPage, withPhotos.length)} of {withPhotos.length} products
+                  {withoutPhotos.length > 0 ? ` (+ ${withoutPhotos.length} more in our range below)` : ""}
                 </p>
 
                 <div className="row" style={{ gap: 12 }}>
@@ -737,7 +747,8 @@ export function ShopClient() {
                           style={{
                             borderRadius: "var(--radius-xs)",
                             background: "var(--stone)",
-                            aspectRatio: "4 / 5",
+                            aspectRatio: "4 / 3",
+                            padding: 10,
                           }}
                         >
                           <DriveImage
@@ -746,6 +757,7 @@ export function ShopClient() {
                             alt={p.name}
                             fallbackIcon={p.icon || "package"}
                             loading="lazy"
+                            style={{ width: "100%", height: "100%", objectFit: "contain" }}
                           />
                           {p.badge && (
                             <span className={`ps-badge ps-badge--${p.badge[0]} ps-on-photo`}>
@@ -865,6 +877,82 @@ export function ShopClient() {
                     </button>
                   )}
                 </nav>
+              )}
+
+              {/* Separate section below for products without photos (matching original site) */}
+              {withoutPhotos.length > 0 && (
+                <div
+                  style={{
+                    marginTop: 32,
+                    paddingTop: 32,
+                    borderTop: "1px solid var(--line)",
+                    display: "grid",
+                    gap: 16,
+                  }}
+                >
+                  <div className="stack" style={{ gap: 6 }}>
+                    <h2 className="h-lg">More in our range</h2>
+                    <p className="b-sm mut">
+                      Additional canvas and PVC products available to order from our Harare and
+                      Bulawayo factories. Photos coming soon—request a quote or specification
+                      sheet anytime.
+                    </p>
+                  </div>
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+                      gap: 14,
+                    }}
+                  >
+                    {withoutPhotos.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/products/${p.slug}`}
+                        style={{
+                          padding: "18px 20px",
+                          borderRadius: "var(--radius-xs)",
+                          border: "1px solid var(--line)",
+                          background: "var(--stone)",
+                          display: "grid",
+                          gap: 8,
+                          alignContent: "space-between",
+                        }}
+                      >
+                        <div style={{ display: "grid", gap: 6 }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              gap: 8,
+                            }}
+                          >
+                            <h3 className="h-sm">{p.name}</h3>
+                            <Icon name={p.icon || "package"} size={18} />
+                          </div>
+                          <p className="cap mut">{p.cats.join(" · ")}</p>
+                          {p.short && (
+                            <p
+                              className="b-sm mut"
+                              style={{
+                                display: "-webkit-box",
+                                WebkitLineClamp: 2,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden",
+                              }}
+                            >
+                              {p.short}
+                            </p>
+                          )}
+                        </div>
+                        <span className="lnk" style={{ justifySelf: "start", fontSize: 13 }}>
+                          View &amp; get a quote <Icon name="arrow-right" size={14} />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           </div>
