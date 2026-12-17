@@ -15,30 +15,40 @@ const CORE_LINES = [
     description:
       "Safari, cottage, bow, marquee, and rapid-deployment relief tents built from heavy-duty canvas and PVC.",
     href: "/shop?cat=Tents",
+    image: "/img/products/safari-tents.jpeg",
+    alt: "Power Seven Safari Tent",
   },
   {
     title: "Tarpaulins",
     description:
       "Weather-resistant PVC and canvas tarpaulins engineered for transport, agriculture, and industrial storage.",
     href: "/shop?cat=Transport+%26+Covering",
+    image: "/img/products/pvc-tarpaulins.jpeg",
+    alt: "Power Seven heavy-duty PVC Tarpaulins",
   },
   {
     title: "Bakkie (Tonneau) Covers",
     description:
       "Custom-fitted bakkie covers, smart covers, and canvas canopies made to measure for Zimbabwean roads.",
     href: "/products/bakkie-and-smart-covers",
+    image: "/img/products/bakkie-and-smart-covers.jpeg",
+    alt: "Power Seven Bakkie and Smart Cover",
   },
   {
     title: "Rainwear",
     description:
       "Industrial rainwear and heavy-duty protective suits designed for mining, farming, and outdoor crews.",
     href: "/shop?cat=Mining+%26+Industrial",
+    image: "/img/products/rainwear.png",
+    alt: "Power Seven Industrial Rainwear",
   },
   {
     title: "Shaft Sinking Suits",
     description:
       "Rugged underground mining protection manufactured to exacting safety and durability standards.",
     href: "/products/shaft-sinking-suits",
+    image: "/img/products/shaft-sinking-suits.jpeg",
+    alt: "Power Seven Shaft Sinking Suits",
   },
 ];
 
@@ -100,9 +110,12 @@ const QUOTES = [
 
 export function HomeClient() {
   const [tab, setTab] = useState<TabKey>("featured");
+  const [activeLineIdx, setActiveLineIdx] = useState(0);
   const [reliefIdx, setReliefIdx] = useState(0);
   const [quoteIdx, setQuoteIdx] = useState(0);
   const quotesRef = useRef<HTMLDivElement>(null);
+
+  const activeLine = CORE_LINES[activeLineIdx];
 
   const bySlug = new Map(STATIC_PRODUCTS.map((p) => [p.slug, p]));
   const activeProducts = TAB_SLUGS[tab]
@@ -211,33 +224,56 @@ export function HomeClient() {
             }}
           >
             <div className="stack" style={{ gap: 0 }}>
-              {CORE_LINES.map((line) => (
-                <div
-                  key={line.title}
-                  className="rv"
-                  style={{
-                    padding: "20px 0",
-                    borderTop: "1px solid var(--line)",
-                    display: "grid",
-                    gap: 8,
-                  }}
-                >
+              {CORE_LINES.map((line, idx) => {
+                const isActive = idx === activeLineIdx;
+                return (
                   <div
+                    key={line.title}
+                    className="rv"
+                    onMouseEnter={() => setActiveLineIdx(idx)}
+                    onFocus={() => setActiveLineIdx(idx)}
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 12,
+                      padding: "20px 16px",
+                      margin: "0 -16px",
+                      borderTop: "1px solid var(--line)",
+                      borderRadius: "var(--radius-xs)",
+                      background: isActive ? "var(--stone)" : "transparent",
+                      transition: "background 200ms var(--ease-standard)",
+                      display: "grid",
+                      gap: 8,
                     }}
                   >
-                    <h3 className="h-md">{line.title}</h3>
-                    <Link className="lnk" href={line.href}>
-                      View in shop <Icon name="arrow-right" size={16} />
-                    </Link>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 12,
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActiveLineIdx(idx)}
+                        className="h-md"
+                        style={{
+                          background: "none",
+                          border: 0,
+                          padding: 0,
+                          cursor: "pointer",
+                          textAlign: "left",
+                          color: isActive ? "var(--army-green)" : "var(--ink)",
+                        }}
+                      >
+                        {line.title}
+                      </button>
+                      <Link className="lnk" href={line.href}>
+                        View in shop <Icon name="arrow-right" size={16} />
+                      </Link>
+                    </div>
+                    <p className="b-sm mut">{line.description}</p>
                   </div>
-                  <p className="b-sm mut">{line.description}</p>
-                </div>
-              ))}
+                );
+              })}
               <div style={{ paddingTop: 24, borderTop: "1px solid var(--line)" }}>
                 <Link className="ps-btn ps-btn--accent" href="/shop">
                   View all products <Icon name="arrow-right" size={16} />
@@ -245,9 +281,12 @@ export function HomeClient() {
               </div>
             </div>
 
-            <div className="rv" style={{ display: "grid", gap: 16 }}>
-              <div
+            <div className="rv" style={{ display: "grid", gap: 14 }}>
+              <Link
+                href={activeLine.href}
                 style={{
+                  position: "relative",
+                  display: "block",
                   borderRadius: "var(--radius-xs)",
                   overflow: "hidden",
                   background: "var(--stone-2)",
@@ -255,12 +294,63 @@ export function HomeClient() {
                 }}
               >
                 <img
-                  src="/img/our-products-hero.jpg"
-                  alt="Power Seven Canvas tents and products showcase"
+                  key={activeLine.image}
+                  src={activeLine.image}
+                  alt={activeLine.alt}
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   loading="lazy"
                 />
+                <span
+                  className="ps-badge ps-badge--material ps-on-photo"
+                  style={{ bottom: 16, top: "auto" }}
+                >
+                  {activeLine.title}
+                </span>
+              </Link>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
+                  gap: 10,
+                }}
+              >
+                {CORE_LINES.map((line, idx) => {
+                  const selected = idx === activeLineIdx;
+                  return (
+                    <button
+                      key={line.title}
+                      type="button"
+                      onClick={() => setActiveLineIdx(idx)}
+                      onMouseEnter={() => setActiveLineIdx(idx)}
+                      aria-label={`Show ${line.title} photo`}
+                      aria-pressed={selected}
+                      style={{
+                        padding: 0,
+                        border: selected ? "2px solid var(--army-green)" : "1px solid var(--line)",
+                        borderRadius: "var(--radius-xs)",
+                        overflow: "hidden",
+                        background: "var(--stone-2)",
+                        aspectRatio: "1 / 1",
+                        cursor: "pointer",
+                      }}
+                    >
+                      <img
+                        src={line.image}
+                        alt={line.alt}
+                        loading="lazy"
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          opacity: selected ? 1 : 0.72,
+                        }}
+                      />
+                    </button>
+                  );
+                })}
               </div>
+
               <p className="b-sm mut">
                 Manufactured in our Bulawayo and Harare factories for transport, events,
                 agriculture, mining, and humanitarian relief.
@@ -273,17 +363,7 @@ export function HomeClient() {
       {/* 3. ABOUT PSC CANVAS & PVC (Original Section 3) */}
       <section className="sec deep">
         <div className="wrap">
-          <Link className="edimg rv" href="/about" style={{ display: "block" }}>
-            <img
-              src="/img/home-about-hero.jpg"
-              alt="Power Seven Canvas & PVC large-format manufacturing"
-              loading="lazy"
-            />
-            <span className="edimg__cap">
-              Printed and manufactured in house <Icon name="arrow-up-right" size={16} />
-            </span>
-          </Link>
-          <div className="ed">
+          <div className="ed" style={{ paddingTop: 0 }}>
             <div className="ed__l rv">
               <h2 className="d-md caps">About PSC Canvas &amp; PVC · Harare, Zimbabwe</h2>
               <Link className="lnk" href="/about" style={{ justifySelf: "start" }}>
@@ -309,6 +389,20 @@ export function HomeClient() {
               </p>
             </div>
           </div>
+          <Link
+            className="edimg rv"
+            href="/about"
+            style={{ display: "block", marginTop: "clamp(32px, 4cqi, 56px)" }}
+          >
+            <img
+              src="/img/home-about-hero.jpg"
+              alt="Power Seven Canvas & PVC large-format manufacturing"
+              loading="lazy"
+            />
+            <span className="edimg__cap">
+              Printed and manufactured in house <Icon name="arrow-up-right" size={16} />
+            </span>
+          </Link>
         </div>
       </section>
 
