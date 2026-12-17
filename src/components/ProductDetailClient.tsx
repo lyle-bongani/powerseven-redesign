@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useRef, useState } from "react";
+import { FormEvent, useState } from "react";
 import { Icon } from "./Icon";
 import { getProductImageSrc, STATIC_PRODUCTS, type Product } from "@/lib/products";
 
@@ -13,7 +13,7 @@ const SWATCHES = [
   { name: "Charcoal", hex: "#3b3d3a" },
 ];
 
-const SIZES = ["Standard", "Made to measure"] as const;
+const SIZES = ["Standard", "Made to measure", "Custom fleet"] as const;
 
 export function ProductDetailClient({ product }: { product: Product }) {
   const [colour, setColour] = useState(SWATCHES[0].name);
@@ -28,19 +28,16 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; msg: string } | null>(null);
 
-  const railRef = useRef<HTMLDivElement>(null);
-
-  const imgSrc = getProductImageSrc(product);
-  const isTautliner = /Tautliner/i.test(product.name);
+  const primaryImg = getProductImageSrc(product);
 
   const related = STATIC_PRODUCTS.filter(
     (x) => x.slug !== product.slug && x.cats.some((c) => product.cats.includes(c))
   )
-    .sort((a, b) => (b.photo ? 1 : 0) - (a.photo ? 1 : 0))
-    .slice(0, 8);
+    .sort((a, b) => (getProductImageSrc(b) ? 1 : 0) - (getProductImageSrc(a) ? 1 : 0))
+    .slice(0, 4);
 
   const waText = encodeURIComponent(
-    `Hi Power Seven, I'd like a quote for ${product.name} (${colour}, ${size}).`
+    `Hi Power Seven Canvas, I'd like a quote for ${product.name} (${colour}, ${size}).`
   );
 
   async function submitQuote(e: FormEvent) {
@@ -64,12 +61,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
           colour,
           size,
           quantity: quantity.trim() || "1",
-          message: notes.trim() || `Quote request for ${product.name} (${colour}, ${size}, qty ${quantity || "1"}).`,
+          message:
+            notes.trim() ||
+            `Quote request for ${product.name} (${colour}, ${size}, qty ${quantity || "1"}).`,
         }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setStatus({ ok: false, msg: data.message || "Could not send quote request. Please try again." });
+        setStatus({ ok: false, msg: data.message || "Could not send quote request." });
       } else {
         setStatus({ ok: true, msg: data.message });
         setName("");
@@ -87,26 +86,45 @@ export function ProductDetailClient({ product }: { product: Product }) {
     }
   }
 
-  const scrollRelated = (dir: number) => {
-    const row = railRef.current;
-    if (row) row.scrollBy({ left: dir * row.clientWidth * 0.75, behavior: "smooth" });
-  };
-
   return (
-    <>
-      <section className="wrap">
-        <nav className="crumbs b-sm" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>/<Link href="/shop">Shop</Link>/<span>{product.name}</span>
+    <div className="paper">
+      <section className="wrap" style={{ paddingTop: 24, paddingBottom: 64 }}>
+        <nav className="crumbs b-sm" aria-label="Breadcrumb" style={{ paddingBottom: 20 }}>
+          <Link href="/">Home</Link>/<Link href="/shop">Shop</Link>/
+          <span style={{ color: "var(--ink)" }}>{product.name}</span>
         </nav>
 
-        <div className="pdp">
-          <div className="pdp__gal">
-            <div className="pdp__main">
-              {imgSrc ? (
-                <img src={imgSrc} alt={product.name} loading="eager" referrerPolicy="no-referrer" />
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))",
+            gap: "clamp(28px, 4cqi, 56px)",
+            alignItems: "start",
+          }}
+        >
+          {/* Left: Rounded Editorial Image Stage */}
+          <div style={{ display: "grid", gap: 14 }}>
+            <div
+              style={{
+                position: "relative",
+                aspectRatio: "4 / 4.6",
+                borderRadius: 20,
+                overflow: "hidden",
+                background: "var(--stone)",
+                border: "1px solid var(--line-soft)",
+              }}
+            >
+              {primaryImg ? (
+                <img
+                  src={primaryImg}
+                  alt={product.name}
+                  loading="eager"
+                  referrerPolicy="no-referrer"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
               ) : (
                 <div className="ph">
-                  <Icon name={product.icon || "package"} className="ps-icon ph__i" size={40} />
+                  <Icon name={product.icon || "package"} className="ps-icon ph__i" size={44} />
                   <span className="ph__t">Custom made to order</span>
                 </div>
               )}
@@ -119,24 +137,45 @@ export function ProductDetailClient({ product }: { product: Product }) {
             </div>
           </div>
 
-          <div className="pdp__info">
-            <span
-              className="ps-badge ps-badge--plain pdp__chip"
-              style={{ boxShadow: "inset 0 0 0 1px var(--line)" }}
-            >
-              {product.cats.join(" · ")}
-            </span>
+          {/* Right: Structured Spec & Quote Panel */}
+          <div style={{ display: "grid", gap: 20 }}>
+            <div>
+              <span
+                className="ps-badge ps-badge--plain"
+                style={{ boxShadow: "inset 0 0 0 1px var(--line)" }}
+              >
+                {product.cats.join(" · ")}
+              </span>
+              <h1 className="d-md" style={{ marginTop: 12 }}>
+                {product.name}
+              </h1>
+              <p className="h-md" style={{ marginTop: 8, color: "var(--army-green)" }}>
+                Price on quote
+              </p>
+            </div>
 
-            <div className="stack" style={{ gap: 10 }}>
-              <h1 className="d-md">{product.name}</h1>
-              <p className="pdp__price">Price on quote</p>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "10px 14px",
+                borderRadius: "var(--radius-pill)",
+                border: "1px solid var(--line)",
+                fontSize: 13,
+                color: "var(--ink-muted)",
+              }}
+            >
+              <Icon name="clock" size={15} />
+              <span>Ample stock in Harare &amp; Bulawayo · Overnight dispatch nationwide</span>
             </div>
 
             {product.short && <p className="b mut">{product.short}</p>}
 
-            <div>
-              <p className="opt__l">
-                Colour: <span>{colour}</span>
+            {/* Colour Selector */}
+            <div style={{ display: "grid", gap: 8 }}>
+              <p className="b-sm" style={{ margin: 0, fontWeight: 500 }}>
+                Select Colour: <span className="mut">{colour}</span>
               </p>
               <div className="ps-swatches" role="group" aria-label="Colour">
                 {SWATCHES.map((sw) => (
@@ -153,29 +192,44 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </div>
             </div>
 
-            <div>
-              <p className="opt__l">
-                Size: <span>{size}</span>
+            {/* Size Selector Pills */}
+            <div style={{ display: "grid", gap: 8 }}>
+              <p className="b-sm" style={{ margin: 0, fontWeight: 500 }}>
+                Select Size: <span className="mut">{size}</span>
               </p>
-              <div className="sizes" role="group" aria-label="Size">
-                {SIZES.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    className="size"
-                    aria-pressed={size === s}
-                    onClick={() => setSize(s)}
-                  >
-                    {s}
-                  </button>
-                ))}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="group" aria-label="Size">
+                {SIZES.map((s) => {
+                  const on = size === s;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => setSize(s)}
+                      aria-pressed={on}
+                      style={{
+                        padding: "10px 20px",
+                        borderRadius: "var(--radius-pill)",
+                        border: on ? "1px solid var(--ink)" : "1px solid var(--line)",
+                        background: on ? "var(--ink)" : "var(--paper)",
+                        color: on ? "var(--paper)" : "var(--ink)",
+                        fontSize: 14,
+                        fontWeight: 500,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {s}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="buy">
+            {/* Full-width Primary CTA + WhatsApp */}
+            <div style={{ display: "flex", gap: 10 }}>
               <button
                 type="button"
-                className="ps-btn ps-btn--accent"
+                className="ps-btn ps-btn--ink"
+                style={{ flex: 1, justifyContent: "center" }}
                 onClick={() => setQuoteOpen((v) => !v)}
                 aria-expanded={quoteOpen}
               >
@@ -197,10 +251,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <form
                 onSubmit={submitQuote}
                 noValidate
-                className="paper stack"
+                className="stack"
                 style={{
                   padding: 20,
-                  borderRadius: "var(--radius-md)",
+                  borderRadius: 16,
+                  background: "var(--stone)",
                   border: "1px solid var(--line)",
                   gap: 12,
                 }}
@@ -262,7 +317,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   />
                 </label>
                 <div className="row">
-                  <button type="submit" className="ps-btn ps-btn--ink" disabled={sending}>
+                  <button type="submit" className="ps-btn ps-btn--accent" disabled={sending}>
                     <Icon name="send" size={16} />
                     {sending ? "Sending..." : "Send quote request"}
                   </button>
@@ -279,81 +334,96 @@ export function ProductDetailClient({ product }: { product: Product }) {
               </form>
             )}
 
-            <div className="minib">
-              <div>
-                <Icon name="truck" size={20} />
-                <p style={{ margin: 0 }}>
-                  <strong>Nationwide Delivery</strong>
-                  <span>Fast delivery across Zimbabwe</span>
-                </p>
-              </div>
-              <div>
-                <Icon name="shield-check" size={20} />
-                <p style={{ margin: 0 }}>
-                  <strong>Quality Guaranteed</strong>
-                  <span>Premium materials &amp; craftsmanship</span>
-                </p>
-              </div>
-              <div>
-                <Icon name="phone" size={20} />
-                <p style={{ margin: 0 }}>
-                  <strong>Expert Support</strong>
-                  <span>We&apos;re here to help you</span>
-                </p>
-              </div>
-            </div>
-
-            {isTautliner && (
-              <div className="acc acc--light">
-                <details open>
-                  <summary>
-                    <span>
-                      <Icon name="shield-check" size={18} />
-                      Premium 900gsm PVC
-                    </span>
-                    <Icon name="plus" className="ps-icon pm" size={18} />
-                  </summary>
-                  <p>
-                    Engineered for superior strength, durability, and long-term performance in
-                    demanding transport conditions.
-                  </p>
-                </details>
-                <details>
-                  <summary>
-                    <span>
-                      <Icon name="sun" size={18} />
-                      UV Glaze Coating
-                    </span>
-                    <Icon name="plus" className="ps-icon pm" size={18} />
-                  </summary>
-                  <p>
-                    Prevents color fading, cracking, and material degradation, while keeping a
-                    professional branded appearance.
-                  </p>
-                </details>
-                <details>
-                  <summary>
-                    <span>
-                      <Icon name="layers" size={18} />
-                      Defender Mesh
-                    </span>
-                    <Icon name="plus" className="ps-icon pm" size={18} />
-                  </summary>
-                  <p>
-                    Internal mesh reinforcement with heavy-duty buckles and tensioning systems to
-                    secure cargo throughout transit.
-                  </p>
-                </details>
-              </div>
-            )}
-
-            <details className="acc acc--light" open style={{ borderTop: "1px solid var(--line)" }}>
-              <summary className="h-sm" style={{ padding: "16px 0" }}>
-                Product details <Icon name="plus" className="ps-icon pm" size={18} />
+            {/* Description & Fit Accordion Card */}
+            <details
+              open
+              style={{
+                border: "1px solid var(--line-soft)",
+                borderRadius: 16,
+                padding: "16px 20px",
+              }}
+            >
+              <summary
+                style={{
+                  listStyle: "none",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  fontWeight: 600,
+                  fontSize: 15,
+                }}
+              >
+                <span>Description &amp; Specifications</span>
+                <Icon name="chevron-down" size={18} />
               </summary>
-              <div className="pdp__desc">
+              <div className="pdp__desc" style={{ marginTop: 12 }}>
                 {(product.desc.length ? product.desc : [product.short]).map((para, i) => (
-                  <p key={i}>{para}</p>
+                  <p key={i} className="b-sm mut" style={{ marginTop: i === 0 ? 0 : 10 }}>
+                    {para}
+                  </p>
+                ))}
+              </div>
+            </details>
+
+            {/* Delivery & Factory Info Card (2x2 icon grid) */}
+            <details
+              open
+              style={{
+                border: "1px solid var(--line-soft)",
+                borderRadius: 16,
+                padding: "16px 20px",
+              }}
+            >
+              <summary
+                style={{
+                  listStyle: "none",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  cursor: "pointer",
+                  fontWeight: 600,
+                  fontSize: 15,
+                }}
+              >
+                <span>Delivery &amp; Manufacturing</span>
+                <Icon name="chevron-down" size={18} />
+              </summary>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 16,
+                  marginTop: 16,
+                }}
+              >
+                {[
+                  { icon: "factory", label: "Manufactured", val: "Bulawayo & Harare" },
+                  { icon: "package", label: "Finish", val: "Standard or Custom" },
+                  { icon: "truck", label: "Dispatch", val: "Overnight Nationwide" },
+                  { icon: "shield-check", label: "Price Promise", val: "We beat lower quotes" },
+                ].map((info) => (
+                  <div key={info.label} style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                    <span
+                      style={{
+                        width: 36,
+                        height: 36,
+                        borderRadius: "50%",
+                        background: "var(--stone)",
+                        display: "inline-grid",
+                        placeItems: "center",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Icon name={info.icon} size={16} />
+                    </span>
+                    <div>
+                      <p style={{ margin: 0, fontSize: 12, color: "var(--ink-muted)" }}>
+                        {info.label}
+                      </p>
+                      <p style={{ margin: 0, fontSize: 13, fontWeight: 600 }}>{info.val}</p>
+                    </div>
+                  </div>
                 ))}
               </div>
             </details>
@@ -361,25 +431,18 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </div>
       </section>
 
-      <section className="sec paper">
+      {/* Centered "You might also like" 4-column grid */}
+      <section className="sec--s" style={{ borderTop: "1px solid var(--line-soft)" }}>
         <div className="wrap">
-          <div className="railhead">
-            <h2 className="slash">/ Top picks for you</h2>
-            <div className="arrows">
-              <button type="button" aria-label="Previous" onClick={() => scrollRelated(-1)}>
-                <Icon name="chevron-left" size={18} />
-              </button>
-              <button type="button" aria-label="Next" onClick={() => scrollRelated(1)}>
-                <Icon name="chevron-right" size={18} />
-              </button>
-            </div>
-          </div>
-          <div ref={railRef} className="scrollrow">
+          <h2 className="d-md" style={{ textAlign: "center", marginBottom: 36 }}>
+            You might also like
+          </h2>
+          <div className="tiles">
             {related.map((p) => {
               const rImg = getProductImageSrc(p);
               return (
-                <Link key={p.slug} className="mini" href={`/products/${p.slug}`}>
-                  <div className="mini__img">
+                <Link key={p.slug} className="tile pcard" href={`/products/${p.slug}`}>
+                  <div className="tile__img">
                     {rImg ? (
                       <img src={rImg} alt={p.name} loading="lazy" referrerPolicy="no-referrer" />
                     ) : (
@@ -390,46 +453,21 @@ export function ProductDetailClient({ product }: { product: Product }) {
                     )}
                     {p.badge && (
                       <span className={`ps-badge ps-badge--${p.badge[0]} ps-on-photo`}>
-                        <Icon name={p.badge[1]} size={14} />
+                        <Icon name={p.badge[1]} size={13} />
                         {p.badge[2]}
                       </span>
                     )}
                   </div>
-                  <h3 className="tile__name">{p.name}</h3>
-                  <p className="tile__meta">Get a quote</p>
+                  <div className="tile__txt">
+                    <h3 className="tile__name">{p.name}</h3>
+                    <p className="tile__meta">{p.cats[0]} · Price on quote</p>
+                  </div>
                 </Link>
               );
             })}
           </div>
         </div>
       </section>
-
-      <section className="sec--s">
-        <div className="wrap">
-          <div className="banner rv">
-            <img src="/img/truck-full-wrap.jpg" alt="Branded truck" loading="lazy" />
-            <div className="banner__txt">
-              <h2 className="d-md">Built to last, on and off the road.</h2>
-              <p className="b-lg">
-                Branded curtains, covers and tents, made in our Bulawayo and Harare factories.
-              </p>
-              <div className="row">
-                <Link className="ps-btn ps-btn--light" href="/shop">
-                  Shop all products <Icon name="arrow-right" size={16} />
-                </Link>
-                <a
-                  className="ps-btn ps-btn--ghost"
-                  href="https://wa.me/263783836348"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon name="message-circle" size={16} /> WhatsApp us
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
