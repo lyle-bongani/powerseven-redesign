@@ -38,14 +38,14 @@ export function SmoothScrollMotion() {
       const elements = gsap.utils.toArray<HTMLElement>(".rv");
       elements.forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          y: 18,
           opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
+          duration: 0.65,
+          ease: "power2.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 92%",
+            start: "top 98%",
             once: true,
           },
         });

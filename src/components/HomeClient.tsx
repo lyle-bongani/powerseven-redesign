@@ -507,13 +507,36 @@ export function HomeClient() {
           </span>
         </Link>
       </div>
-      <div className="wrap panels__more">
-        <span className="b-sm mut">Also in the range:</span>
-        <Link className="lnk" href="/shop?cat=Farming">
-          Farming (4) <Icon name="arrow-right" size={16} />
+      <div
+        className="panels"
+        style={{
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+          borderTop: "1px solid var(--paper)",
+        }}
+      >
+        <Link className="panel rv" href="/shop?cat=Farming" style={{ minHeight: 340 }}>
+          <img src="/img/products/stack-covers.jpeg" alt="Farming covers and rainwear" loading="lazy" />
+          <span className="panel__v">farming</span>
+          <span className="panel__b">
+            <span className="ps-btn ps-btn--light ps-btn--sm">Shop farming</span>
+            <span className="panel__n">4 products</span>
+          </span>
         </Link>
-        <Link className="lnk" href="/shop?cat=Mining+%26+Industrial">
-          Mining &amp; Industrial (4) <Icon name="arrow-right" size={16} />
+        <Link
+          className="panel rv"
+          href="/shop?cat=Mining+%26+Industrial"
+          style={{ minHeight: 340 }}
+        >
+          <img
+            src="/img/products/shaft-sinking-suits.jpeg"
+            alt="Mining and industrial protective wear"
+            loading="lazy"
+          />
+          <span className="panel__v">mining</span>
+          <span className="panel__b">
+            <span className="ps-btn ps-btn--light ps-btn--sm">Shop mining &amp; industrial</span>
+            <span className="panel__n">4 products</span>
+          </span>
         </Link>
       </div>
 
