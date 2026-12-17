@@ -119,7 +119,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "truck"
+    "icon": "truck",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1CKqNXmfGnyQFIMGBCwUzE3vVl84wQiJH&sz=w1000"
   },
   {
     "name": "Boat Covers",
@@ -161,7 +162,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1_1JuAcvsuHUDcVgvgPuPDMxpR3dc4T1h&sz=w1000"
   },
   {
     "name": "Sleeping Bag",
@@ -180,7 +182,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=199lt9f1aiVFO7jE-9-4cZjthY9OsLHoJ&sz=w1000"
   },
   {
     "name": "Life Rings",
@@ -197,9 +200,10 @@
       "At Power Seven Canvas and Industrial, we prioritize safety and functionality. Our Life Rings are a testament to our commitment to providing top-tier products that enhance water safety. With meticulous craftsmanship and quality materials, we ensure that every life ring we produce meets the highest standards of excellence.",
       "Choose Power Seven for Life Rings that provide peace of mind in aquatic environments. Prioritize safety and trust in our dependable life-saving equipment."
     ],
-    "photo": null,
+    "photo": "life-rings.png",
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1JXLohnNR3Qa4BEz2XxUSJsweUVqcB_1W&sz=w1000"
   },
   {
     "name": "Life Jackets",
@@ -218,7 +222,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1P4WDwO6PyO0gukpX43Lnjgwz6xrdUQDB&sz=w1000"
   },
   {
     "name": "Camping Stretcher Beds",
@@ -237,7 +242,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1ab4X8M1tx7SXUG0wKugFwaAueJEnND06&sz=w1000"
   },
   {
     "name": "Camping Chairs",
@@ -256,7 +262,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=127l_OKwut6GairWvcq1VlkaIn4vneBgF&sz=w1000"
   },
   {
     "name": "Bow Tents",
@@ -275,7 +282,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1e1kbsbpnMUbZiKc9swE92z8mebQTL40j&sz=w1000"
   },
   {
     "name": "Cottage Tents",
@@ -294,7 +302,8 @@
     ],
     "photo": "cottage-tent.jpg",
     "badge": null,
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1Rts_6OB4r5T3Vdi4xkOVPB03xCt3O_mb&sz=w1000"
   },
   {
     "name": "Roller Blinds",
@@ -313,7 +322,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1Vyb3_J3dHdKqRhG9hZ6gdJc_Db0_piVM&sz=w1000"
   },
   {
     "name": "Canvas Bags",
@@ -368,9 +378,10 @@
       "Installing our Canvas Awnings is a straightforward process, thanks to the user-friendly design and detailed instructions provided. At Power Seven Canvas and Industrial, we prioritize quality and functionality. Our Canvas Awnings are a testament to our commitment to providing top-tier products that enhance your outdoor space.",
       "Choose Power Seven for Canvas Awnings that effortlessly combine shade, style, and functionality. Elevate your outdoor experience with awnings that not only provide relief from the sun but also add a touch of elegance to your space."
     ],
-    "photo": null,
+    "photo": "canvas-awnings.jpg",
     "badge": null,
-    "icon": "mountain"
+    "icon": "mountain",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=14EOiQYLqS9Cq7Te9jVfgPG7TvckAOi_A&sz=w1000"
   },
   {
     "name": "Ridge Tent",
@@ -389,7 +400,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1JENM9YwKGc8X_SajD3QJZkcvkf4AEE0N&sz=w1000"
   },
   {
     "name": "Gazebo Tents",
@@ -427,7 +439,8 @@
     ],
     "photo": "safari-tent-savanna.jpg",
     "badge": null,
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1GRLR-oG8CKubiP5X6Q7TeVTO0j_VniV2&sz=w1000"
   },
   {
     "name": "Vaccination Tents",
@@ -450,7 +463,8 @@
       "life-buoy",
       "Relief & emergency"
     ],
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1y1N32rTIchhs-WQJ0crpMXfRAUluE77Z&sz=w1000"
   },
   {
     "name": "Marquee Tents",
@@ -469,7 +483,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=106NVxEgr4fjhBmKMyvVVZpzYKj6KumBH&sz=w1000"
   },
   {
     "name": "Ventilation Ducting",
@@ -524,13 +539,14 @@
       "Our PVC Shaft Sinking Suits are designed with practicality in mind. The suit allows for ease of movement, crucial for tasks in confined spaces or challenging terrains. Additionally, the easy-to-clean surface ensures that the suit remains in top condition even after intensive use.",
       "At Power Seven Canvas and Industrial, we prioritize quality and functionality. Our PVC Shaft Sinking Suits are a testament to our commitment to providing top-tier products that safeguard professionals in high-risk environments. With meticulous craftsmanship and quality materials, we ensure that every suit we produce meets the highest standards of excellence."
     ],
-    "photo": null,
+    "photo": "shaft-sinking-suits.jpg",
     "badge": [
       "material",
       "layers",
       "Heavy-duty PVC"
     ],
-    "icon": "hard-hat"
+    "icon": "hard-hat",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1hjGVYGcgUaYJ7Km4MVTa0tGvRKpPQ9xj&sz=w1000"
   },
   {
     "name": "Rainy Wear",
@@ -549,7 +565,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "hard-hat"
+    "icon": "hard-hat",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1n3rqaUoBNEDJwnPEuMm3aUh7dp1pjB3Z&sz=w1000"
   },
   {
     "name": "Branded Tents",
@@ -572,7 +589,8 @@
       "printer",
       "Custom branding"
     ],
-    "icon": "tent"
+    "icon": "tent",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1y1N32rTIchhs-WQJ0crpMXfRAUluE77Z&sz=w1000"
   },
   {
     "name": "Tipper Covers",
@@ -590,7 +608,8 @@
       "ruler",
       "Made to measure"
     ],
-    "icon": "truck"
+    "icon": "truck",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1wEjNadBoGoz4s_HC5OpfY2yaXhp1If83&sz=w1000"
   },
   {
     "name": "Fowl Run Curtains",
@@ -626,7 +645,8 @@
     ],
     "photo": null,
     "badge": null,
-    "icon": "sprout"
+    "icon": "sprout",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1Ry661Is6FXpfcwz81NZP2FEaJyv5HlQ2&sz=w1000"
   },
   {
     "name": "Shaft Suits",
@@ -642,8 +662,9 @@
       "Easy to clean and maintain, these suits are designed for long-lasting use. The reliable construction and materials ensure that they stand up to the rigors of daily use, providing you with a trusted safety companion for years to come. Available in various sizes, our PVC shaft suits cater to different body types, ensuring a comfortable fit for every worker.",
       "Invest in the safety and well-being of your workforce with our PVC shaft suits. Experience the confidence that comes with wearing top-quality protective gear designed for the challenges of shaft sinking."
     ],
-    "photo": null,
+    "photo": "shaft-suits.jpg",
     "badge": null,
-    "icon": "hard-hat"
+    "icon": "hard-hat",
+    "remoteImageUrl": "https://drive.google.com/thumbnail?id=1MAL6oJzj5kt2Hg_VoiWuiFt_AiAEV_lP&sz=w1000"
   }
 ]

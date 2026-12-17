@@ -185,7 +185,15 @@ export function Footer() {
             confirmed on your quote.
           </p>
           <p className="ft__l" style={{ fontSize: 13 }}>
-            2026 © Power Seven Canvas &amp; Industrial | speMEDIA Website Design
+            2026 © Power Seven Canvas &amp; Industrial |{" "}
+            <a
+              href="https://www.spemedia.co.zw/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: "underline", textUnderlineOffset: 3 }}
+            >
+              speMEDIA Website Design
+            </a>
           </p>
         </div>
       </div>

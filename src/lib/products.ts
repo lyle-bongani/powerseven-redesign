@@ -48,6 +48,21 @@ interface LiveApiProduct {
   published?: boolean | string;
 }
 
+export function normalizeDriveImageUrl(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  const match = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (match) {
+    return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1000`;
+  }
+  const idParam = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (idParam && trimmed.includes("drive.google.com")) {
+    return `https://drive.google.com/thumbnail?id=${idParam[1]}&sz=w1000`;
+  }
+  return trimmed;
+}
+
 function stripHtmlParagraphs(html: string): string[] {
   return html
     .replace(/\\n/g, "\n")
@@ -100,7 +115,8 @@ export async function fetchLiveProducts(): Promise<Product[]> {
           ? stripHtmlParagraphs(item.description)
           : local?.desc ?? [],
         photo: local?.photo ?? null,
-        remoteImageUrl: item.imageUrl?.trim() || null,
+        remoteImageUrl:
+          normalizeDriveImageUrl(item.imageUrl) || local?.remoteImageUrl || null,
         icon: local?.icon ?? "package",
         badge: local?.badge ?? null,
       });

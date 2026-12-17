@@ -103,7 +103,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
           <div className="pdp__gal">
             <div className="pdp__main">
               {imgSrc ? (
-                <img src={imgSrc} alt={product.name} loading="eager" />
+                <img src={imgSrc} alt={product.name} loading="eager" referrerPolicy="no-referrer" />
               ) : (
                 <div className="ph">
                   <Icon name={product.icon || "package"} className="ps-icon ph__i" size={40} />
@@ -381,7 +381,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 <Link key={p.slug} className="mini" href={`/products/${p.slug}`}>
                   <div className="mini__img">
                     {rImg ? (
-                      <img src={rImg} alt={p.name} loading="lazy" />
+                      <img src={rImg} alt={p.name} loading="lazy" referrerPolicy="no-referrer" />
                     ) : (
                       <div className="ph">
                         <Icon name={p.icon || "package"} className="ps-icon ph__i" size={28} />

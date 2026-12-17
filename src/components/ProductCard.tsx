@@ -9,7 +9,7 @@ export function ProductCard({ product }: { product: Product }) {
     <Link className="tile pcard rv" href={`/products/${product.slug}`}>
       <div className="tile__img">
         {imgSrc ? (
-          <img src={imgSrc} alt={product.name} loading="lazy" />
+          <img src={imgSrc} alt={product.name} loading="lazy" referrerPolicy="no-referrer" />
         ) : (
           <div className="ph">
             <Icon name={product.icon || "package"} className="ps-icon ph__i" size={32} />
