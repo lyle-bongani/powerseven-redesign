@@ -216,7 +216,15 @@ export function HomeClient() {
             </div>
           </div>
           <div className="hide-t" style={{ flexShrink: 0 }}>
-            <StampBadge />
+            <img
+              src="/img/sango-tough-white.png"
+              alt="Sango Tough — Built to Endure. Made for Adventure."
+              style={{
+                height: 118,
+                width: "auto",
+                filter: "drop-shadow(0 8px 24px rgba(0,0,0,0.48))",
+              }}
+            />
           </div>
         </div>
       </section>
@@ -430,6 +438,33 @@ export function HomeClient() {
               </Link>
             </div>
             <div className="ed__r rv">
+              <div
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 16,
+                  padding: "14px 20px",
+                  borderRadius: "var(--radius-md)",
+                  border: "1px solid rgba(255,255,255,0.14)",
+                  background: "rgba(255,255,255,0.04)",
+                  marginBottom: 8,
+                  width: "fit-content",
+                }}
+              >
+                <img
+                  src="/img/sango-tough-white.png"
+                  alt="Sango Tough — Built to Endure. Made for Adventure."
+                  style={{ height: 58, width: "auto" }}
+                />
+                <div style={{ display: "grid", gap: 2 }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--paper)" }}>
+                    Sango Tough by Power Seven
+                  </span>
+                  <span style={{ fontSize: 12, color: "var(--army-green-200)" }}>
+                    Built to endure. Made for adventure.
+                  </span>
+                </div>
+              </div>
               <p className="b-lg mut">
                 For over two decades, Power Seven Canvas and Industrial has been Zimbabwe&apos;s
                 go-to source for high-quality canvas and PVC. We offer durable tents,

@@ -206,6 +206,11 @@ export default function AboutPage() {
           <div className="banner rv">
             <img src="/img/cottage-tent.jpg" alt="Cottage tent" loading="lazy" />
             <div className="banner__txt">
+              <img
+                src="/img/sango-tough-white.png"
+                alt="Sango Tough — Built to Endure. Made for Adventure."
+                style={{ height: 72, width: "auto", marginBottom: 8 }}
+              />
               <h2 className="d-md">Start your project today.</h2>
               <p className="b-lg">
                 Whether you need tarpaulins, tents, or custom canvas solutions, our team is ready

@@ -48,9 +48,24 @@ export function Footer() {
       <div className="wrap">
         <div className="ft__grid">
           <div>
-            <span className="ft__logo">
-              <img src="/img/psc-logo.svg" alt="Power Seven Canvas" />
-            </span>
+            <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
+              <span className="ft__logo">
+                <img src="/img/psc-logo.svg" alt="Power Seven Canvas" />
+              </span>
+              <span
+                aria-hidden="true"
+                style={{
+                  width: 1,
+                  height: 64,
+                  background: "rgba(255,255,255,0.18)",
+                }}
+              />
+              <img
+                src="/img/sango-tough-white.png"
+                alt="Sango Tough — Built to Endure. Made for Adventure."
+                style={{ height: 82, width: "auto" }}
+              />
+            </div>
             <p className="ft__l" style={{ marginTop: 18, maxWidth: "34ch" }}>
               At Power Seven Canvas and Industrial, we are dedicated to crafting top-quality canvas
               and PVC products that stand the test of time.
