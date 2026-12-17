@@ -59,7 +59,7 @@ export default function TruckBrandingPage() {
               Drag to compare.
             </h2>
           </div>
-          <CompareSlider wide />
+          <CompareSlider wide showToggle />
           <div className="pts pts--3">
             <div className="pt rv">
               <Icon name="shield-check" size={24} />

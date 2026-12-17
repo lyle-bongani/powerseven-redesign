@@ -29,7 +29,7 @@ export function Header() {
         <div className="wrap ann__in">
           <span className="ann__s">
             <Icon name="phone" size={15} />
-            Hre +263 242 667314
+            Hre +263 242 667314 · Byo +263 2922 64004/5
           </span>
           <span className="ann__c">
             Ample stock in Harare and Bulawayo. Orders to other areas dispatched overnight.

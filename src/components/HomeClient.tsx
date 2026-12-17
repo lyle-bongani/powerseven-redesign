@@ -9,6 +9,62 @@ import { ProductCard } from "./ProductCard";
 import { STATIC_PRODUCTS } from "@/lib/products";
 import { BLOG_POSTS } from "@/data/blog";
 
+const CORE_LINES = [
+  {
+    title: "Tents",
+    description:
+      "Safari, cottage, bow, marquee, and rapid-deployment relief tents built from heavy-duty canvas and PVC.",
+    href: "/shop?cat=Tents",
+  },
+  {
+    title: "Tarpaulins",
+    description:
+      "Weather-resistant PVC and canvas tarpaulins engineered for transport, agriculture, and industrial storage.",
+    href: "/shop?cat=Transport+%26+Covering",
+  },
+  {
+    title: "Bakkie (Tonneau) Covers",
+    description:
+      "Custom-fitted bakkie covers, smart covers, and canvas canopies made to measure for Zimbabwean roads.",
+    href: "/products/bakkie-and-smart-covers",
+  },
+  {
+    title: "Rainwear",
+    description:
+      "Industrial rainwear and heavy-duty protective suits designed for mining, farming, and outdoor crews.",
+    href: "/shop?cat=Mining+%26+Industrial",
+  },
+  {
+    title: "Shaft Sinking Suits",
+    description:
+      "Rugged underground mining protection manufactured to exacting safety and durability standards.",
+    href: "/products/shaft-sinking-suits",
+  },
+];
+
+const RELIEF_GALLERY = [
+  {
+    id: "relief-1",
+    image: "/img/relief-tent-olive.jpg",
+    title: "Emergency Relief Tent",
+  },
+  {
+    id: "relief-2",
+    image: "/img/relief-tent-white.jpg",
+    title: "Disaster Response Shelter",
+  },
+  {
+    id: "relief-3",
+    image: "/img/relief-tent-blue.webp",
+    title: "Humanitarian Aid Tent",
+  },
+  {
+    id: "relief-4",
+    image: "/img/relief-tent-khaki.webp",
+    title: "Field Hospital Tent",
+  },
+];
+
 const TAB_SLUGS = {
   featured: [
     "branded-tautliners",
@@ -42,41 +98,9 @@ const QUOTES = [
   },
 ];
 
-const BIG_FIVE = [
-  {
-    num: "01",
-    icon: "badge-check",
-    title: "Branding",
-    body: "Every product bears our LABEL stickers and embedded logo, a testament to our unwavering commitment to quality and brand integrity.",
-  },
-  {
-    num: "02",
-    icon: "truck",
-    title: "Delivery",
-    body: "We always aim to meet and exceed delivery expectations of our customers.",
-  },
-  {
-    num: "03",
-    icon: "heart",
-    title: "Customer Satisfaction",
-    body: "We prioritize ethical practices, respect, and customer satisfaction. Leveraging technology, we strive for excellence, creating enduring value.",
-  },
-  {
-    num: "04",
-    icon: "warehouse",
-    title: "Distribution",
-    body: "Ample stock in Harare and Bulawayo ensures swift turnaround. Orders to other areas dispatched overnight via trusted transport partners, while reliable agents handle exports.",
-  },
-  {
-    num: "05",
-    icon: "tag",
-    title: "Price Promise",
-    body: "We guarantee the best prices, continuously ensuring unbeatable value. If you happen to find a lower price elsewhere, we'll beat it.",
-  },
-];
-
 export function HomeClient() {
   const [tab, setTab] = useState<TabKey>("featured");
+  const [reliefIdx, setReliefIdx] = useState(0);
   const [quoteIdx, setQuoteIdx] = useState(0);
   const quotesRef = useRef<HTMLDivElement>(null);
 
@@ -102,19 +126,21 @@ export function HomeClient() {
 
   const leadPost = BLOG_POSTS[0];
   const sidePosts = BLOG_POSTS.slice(1);
+  const activeRelief = RELIEF_GALLERY[reliefIdx];
 
   return (
     <>
+      {/* 1. HERO */}
       <section className="split-hero">
         <Link className="split-hero__p split-hero__p--txt" href="/truck-branding">
           <img
-            src="/img/truck-full-wrap.jpg"
+            src="/img/truck-option-1.jpg"
             alt="Truck and trailers with a full elephant wrap"
             loading="eager"
           />
         </Link>
         <div className="split-hero__txt split-hero__txt--half rv">
-          <h1 className="d-xl">Power in every product. Built to last.</h1>
+          <h1 className="d-xl">Power in Every Product. Built to Last.</h1>
           <p className="b-lg">
             From tents and covers to industrial solutions. Strength and durability you can count on.
           </p>
@@ -166,10 +192,131 @@ export function HomeClient() {
         </div>
       </div>
 
+      {/* 2. OUR PRODUCTS (Original Section 2) */}
+      <section className="sec paper">
+        <div className="wrap">
+          <div className="sechead rv">
+            <h2 className="d-md">Our Products</h2>
+            <p className="b-lg mut">
+              The leading provider of top-quality canvas and PVC products in Zimbabwe.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
+              gap: "clamp(32px, 4cqi, 64px)",
+              alignItems: "start",
+            }}
+          >
+            <div className="stack" style={{ gap: 0 }}>
+              {CORE_LINES.map((line) => (
+                <div
+                  key={line.title}
+                  className="rv"
+                  style={{
+                    padding: "20px 0",
+                    borderTop: "1px solid var(--line)",
+                    display: "grid",
+                    gap: 8,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: 12,
+                    }}
+                  >
+                    <h3 className="h-md">{line.title}</h3>
+                    <Link className="lnk" href={line.href}>
+                      View in shop <Icon name="arrow-right" size={16} />
+                    </Link>
+                  </div>
+                  <p className="b-sm mut">{line.description}</p>
+                </div>
+              ))}
+              <div style={{ paddingTop: 24, borderTop: "1px solid var(--line)" }}>
+                <Link className="ps-btn ps-btn--accent" href="/shop">
+                  View all products <Icon name="arrow-right" size={16} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="rv" style={{ display: "grid", gap: 16 }}>
+              <div
+                style={{
+                  borderRadius: "var(--radius-xs)",
+                  overflow: "hidden",
+                  background: "var(--stone-2)",
+                  aspectRatio: "4 / 3",
+                }}
+              >
+                <img
+                  src="/img/our-products-hero.jpg"
+                  alt="Power Seven Canvas tents and products showcase"
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  loading="lazy"
+                />
+              </div>
+              <p className="b-sm mut">
+                Manufactured in our Bulawayo and Harare factories for transport, events,
+                agriculture, mining, and humanitarian relief.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. ABOUT PSC CANVAS & PVC (Original Section 3) */}
+      <section className="sec deep">
+        <div className="wrap">
+          <Link className="edimg rv" href="/about" style={{ display: "block" }}>
+            <img
+              src="/img/home-about-hero.jpg"
+              alt="Power Seven Canvas & PVC large-format manufacturing"
+              loading="lazy"
+            />
+            <span className="edimg__cap">
+              Printed and manufactured in house <Icon name="arrow-up-right" size={16} />
+            </span>
+          </Link>
+          <div className="ed">
+            <div className="ed__l rv">
+              <h2 className="d-md caps">About PSC Canvas &amp; PVC · Harare, Zimbabwe</h2>
+              <Link className="lnk" href="/about" style={{ justifySelf: "start" }}>
+                About Power Seven <Icon name="arrow-right" size={16} />
+              </Link>
+            </div>
+            <div className="ed__r rv">
+              <p className="b-lg mut">
+                For over two decades, Power Seven Canvas and Industrial has been Zimbabwe&apos;s
+                go-to source for high-quality canvas and PVC. We offer durable tents,
+                weather-resistant tarpaulins, custom bakkie covers, shaft sinking suits, and more
+                for events, industry, and everyday use.
+              </p>
+              <p className="b-lg mut">
+                We serve both businesses and individuals with ISO-certified quality from our
+                advanced factories. Whatever you need, event tents, industrial solutions, or
+                reliable rainwear, we&apos;re your trusted partner. Get in touch and experience
+                the Power Seven difference.
+              </p>
+              <p className="b-lg mut">
+                Power Seven Investments was first established in Bulawayo in 2002 and opened a
+                second factory unit in Harare in 2012.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. OUR PRODUCT RANGE (Original Section 4) */}
       <section className="sec">
         <div className="wrap">
           <div className="railhead">
-            <div className="tabs" role="tablist" aria-label="Product sets">
+            <div className="tabs" role="tablist" aria-label="Our Product Range">
               {(["featured", "tents", "covers"] as TabKey[]).map((key) => (
                 <button
                   key={key}
@@ -184,7 +331,7 @@ export function HomeClient() {
               ))}
             </div>
             <Link className="lnk" href="/shop">
-              Shop all {STATIC_PRODUCTS.length} products <Icon name="arrow-right" size={16} />
+              View full shop ({STATIC_PRODUCTS.length} products) <Icon name="arrow-right" size={16} />
             </Link>
           </div>
           <div className="tiles" role="tabpanel">
@@ -231,225 +378,259 @@ export function HomeClient() {
         </Link>
       </div>
 
-      <section className="sec">
+      {/* 5. RELIEF & EMERGENCY TENTS (Original Section 5 — Interactive 4-photo showcase) */}
+      <section className="sec deep">
         <div className="wrap">
-          <Link className="edimg rv" href="/truck-branding" style={{ display: "block" }}>
-            <img
-              src="/img/large-format-print.jpg"
-              alt="Large-format printer printing a banner"
-              loading="lazy"
-            />
-            <span className="edimg__cap">
-              Printed in house for Branded Tautliners <Icon name="arrow-up-right" size={16} />
-            </span>
-          </Link>
-          <div className="ed">
-            <div className="ed__l rv">
-              <h2 className="d-md caps">Zimbabwe&apos;s go-to source for canvas and PVC.</h2>
-              <Link className="lnk" href="/about" style={{ justifySelf: "start" }}>
-                About Power Seven <Icon name="arrow-right" size={16} />
-              </Link>
+          <div className="railhead rv">
+            <div className="stack" style={{ gap: 10 }}>
+              <h2 className="d-md">Relief &amp; Emergency Tents</h2>
+              <p className="b-lg mut" style={{ maxWidth: "52ch" }}>
+                Trusted by humanitarian organizations across Africa, for disaster response,
+                refugee camps, and emergency situations.
+              </p>
             </div>
-            <div className="ed__r rv">
-              <p className="b-lg mut">
-                For over two decades, Power Seven Canvas and Industrial has been Zimbabwe&apos;s
-                go-to source for high-quality canvas and PVC. We offer durable tents,
-                weather-resistant tarpaulins, custom bakkie covers, shaft sinking suits, and more
-                for events, industry, and everyday use.
-              </p>
-              <p className="b-lg mut">
-                We serve both businesses and individuals with ISO-certified quality from our
-                advanced factories.
-              </p>
-              <p className="b-lg mut">
-                Power Seven Investments was first established in Bulawayo in 2002 and opened a
-                second factory unit in Harare in 2012.
-              </p>
+            <div className="row">
+              <Link className="ps-btn ps-btn--light" href="/relief-tents">
+                View relief tents in shop <Icon name="arrow-right" size={16} />
+              </Link>
+              <a
+                className="ps-btn ps-btn--ghost"
+                href="https://wa.me/263783836348"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="message-circle" size={16} /> WhatsApp us
+              </a>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))",
+              gap: 24,
+              alignItems: "stretch",
+            }}
+          >
+            <div
+              className="rv"
+              style={{
+                position: "relative",
+                borderRadius: "var(--radius-xs)",
+                overflow: "hidden",
+                minHeight: 360,
+                background: "var(--army-green-800)",
+              }}
+            >
+              <img
+                src={activeRelief.image}
+                alt={activeRelief.title}
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
+              <span
+                className="ps-badge ps-badge--relief ps-on-photo"
+                style={{ bottom: 16, top: "auto" }}
+              >
+                <Icon name="life-buoy" size={14} />
+                {activeRelief.title}
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 16,
+              }}
+            >
+              {RELIEF_GALLERY.map((item, idx) => {
+                const selected = idx === reliefIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setReliefIdx(idx)}
+                    aria-pressed={selected}
+                    style={{
+                      position: "relative",
+                      padding: 0,
+                      border: selected ? "2px solid var(--amber)" : "1px solid #ffffff26",
+                      borderRadius: "var(--radius-xs)",
+                      overflow: "hidden",
+                      cursor: "pointer",
+                      background: "var(--army-green-800)",
+                      aspectRatio: "4 / 3",
+                      textAlign: "left",
+                    }}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        opacity: selected ? 1 : 0.78,
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: "absolute",
+                        inset: "auto 0 0 0",
+                        padding: "10px 12px",
+                        background: "linear-gradient(180deg, transparent, #141808e6)",
+                        color: "var(--paper)",
+                        fontSize: 13,
+                        fontWeight: 500,
+                      }}
+                    >
+                      {item.title}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="feat">
-        <div className="feat__l rv">
-          <CompareSlider />
-        </div>
-        <div className="feat__r rv">
-          <div className="feat__stamp">
-            <StampBadge light />
+      {/* 6. TRUCK BRANDING SOLUTIONS (Original Section 6 — TWO-WAY Compare Slider!) */}
+      <section className="sec paper">
+        <div className="wrap">
+          <div className="sechead rv">
+            <h2 className="d-md">Truck Branding Solutions</h2>
+            <p className="b-lg mut">
+              Drag the slider to compare the original with any of our premium branding options.
+            </p>
           </div>
-          <h2 className="d-md" style={{ maxWidth: "10ch" }}>
-            Branded Tautliners
-          </h2>
-          <p className="b-lg mut" style={{ maxWidth: "40ch" }}>
-            Drag across the photo to see a plain curtain become a full wrap. Your artwork, printed
-            on premium PVC.
-          </p>
-          <div className="acc">
-            <details open>
-              <summary>
-                <span>
-                  <Icon name="shield-check" size={18} />
-                  Premium 900gsm PVC
-                </span>
-                <Icon name="plus" className="ps-icon pm" size={18} />
-              </summary>
-              <p>
+
+          <CompareSlider wide showToggle />
+
+          <div className="pts pts--3" style={{ marginTop: 40 }}>
+            <div className="pt rv">
+              <Icon name="shield-check" size={24} />
+              <h3 className="h-sm">Premium 900gsm PVC</h3>
+              <p className="b-sm mut">
                 Engineered for superior strength, durability, and long-term performance in
                 demanding transport conditions.
               </p>
-            </details>
-            <details>
-              <summary>
-                <span>
-                  <Icon name="sun" size={18} />
-                  UV Glaze Coating
-                </span>
-                <Icon name="plus" className="ps-icon pm" size={18} />
-              </summary>
-              <p>
+            </div>
+            <div className="pt rv">
+              <Icon name="sun" size={24} />
+              <h3 className="h-sm">UV Glaze Coating</h3>
+              <p className="b-sm mut">
                 Prevents color fading, cracking, and material degradation, while keeping a
                 professional branded appearance.
               </p>
-            </details>
-            <details>
-              <summary>
-                <span>
-                  <Icon name="layers" size={18} />
-                  Defender Mesh
-                </span>
-                <Icon name="plus" className="ps-icon pm" size={18} />
-              </summary>
-              <p>
+            </div>
+            <div className="pt rv">
+              <Icon name="layers" size={24} />
+              <h3 className="h-sm">Defender Mesh</h3>
+              <p className="b-sm mut">
                 Internal mesh reinforcement with heavy-duty buckles and tensioning systems to
                 secure cargo throughout transit.
               </p>
-            </details>
+            </div>
           </div>
-          <div className="row">
-            <Link className="ps-btn ps-btn--accent" href="/contact?subject=Request+a+Quote&product=Branded+Tautliners">
-              <Icon name="file-text" size={16} /> Get a quote
+
+          <div className="row" style={{ marginTop: 32 }}>
+            <Link
+              className="ps-btn ps-btn--accent"
+              href="/contact?subject=Request+a+Quote&product=Branded+Tautliners"
+            >
+              <Icon name="file-text" size={16} /> Request a quote
             </Link>
-            <Link className="ps-btn ps-btn--light" href="/truck-branding">
-              See truck branding <Icon name="arrow-right" size={16} />
+            <Link className="ps-btn ps-btn--line" href="/truck-branding">
+              Explore truck branding <Icon name="arrow-right" size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      <div className="ps-marquee ps-marquee--light" aria-hidden="true">
-        <div className="ps-marquee__track">
-          {[0, 1].map((dup) => (
-            <div key={dup} style={{ display: "contents" }}>
-              {[
-                "Tautliners",
-                "Bakkie & tonneau covers",
-                "Relief tents",
-                "Safari tents",
-                "PVC tarpaulins",
-                "Boat covers",
-                "Shaft sinking suits",
-                "Truck branding",
-              ].map((label) => (
-                <span key={`${dup}-${label}`} className="ps-marquee__item">
-                  {label}
-                  <span className="ps-marquee__dot" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
+      {/* 7. TESTIMONIALS & CALL BACK REQUEST (Original Section 7) */}
       <section className="sec">
         <div className="wrap">
-          <div className="sechead">
-            <h2 className="d-md">The Big 5</h2>
-            <p className="b-lg mut">
-              What every Power Seven order comes with, from the first quote to the day it arrives.
-            </p>
-          </div>
-          <div className="pts">
-            {BIG_FIVE.map((item) => (
-              <div key={item.num} className="pt rv">
-                <span className="pt__n" aria-hidden="true">
-                  {item.num}
-                </span>
-                <Icon name={item.icon} size={24} />
-                <h3 className="h-sm">{item.title}</h3>
-                <p className="b-sm mut">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec--s" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="banner rv">
-            <img src="/img/relief-tent-olive.jpg" alt="Olive relief tent" loading="lazy" />
-            <div className="banner__txt">
-              <h2 className="d-md">Relief &amp; emergency tents</h2>
-              <p className="b-lg">
-                Trusted by humanitarian organizations across Africa, for disaster response, refugee
-                camps, and emergency situations.
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))",
+              gap: "clamp(24px, 4cqi, 56px)",
+              alignItems: "center",
+            }}
+          >
+            <div
+              className="deep rv"
+              style={{
+                padding: "clamp(28px, 4cqi, 48px)",
+                borderRadius: "var(--radius-md)",
+                display: "grid",
+                gap: 16,
+              }}
+            >
+              <h2 className="h-lg">You can request for call back, we will call!</h2>
+              <p className="b mut">
+                Would you like to speak with us directly? Request a call back and we&apos;ll reach
+                out to you soon.
               </p>
-              <div className="row">
-                <Link className="ps-btn ps-btn--light" href="/relief-tents">
-                  View relief tents <Icon name="arrow-right" size={16} />
-                </Link>
-                <a
-                  className="ps-btn ps-btn--ghost"
-                  href="https://wa.me/263783836348"
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="row" style={{ marginTop: 8 }}>
+                <Link
+                  className="ps-btn ps-btn--accent"
+                  href="/contact?subject=Request+a+Call+Back"
                 >
-                  <Icon name="message-circle" size={16} /> WhatsApp us
-                </a>
+                  <Icon name="phone" size={16} /> Request a call back
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <div ref={quotesRef} className="quotes" tabIndex={0} aria-label="Testimonials">
+                {QUOTES.map((q, i) => (
+                  <figure key={i} className="q" style={{ margin: 0 }}>
+                    <Icon name="quote" size={28} />
+                    <blockquote>{q.text}</blockquote>
+                    <figcaption className="b-sm mut">{q.author}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div className="qnav">
+                <div className="arrows">
+                  <button
+                    type="button"
+                    aria-label="Previous quote"
+                    onClick={() => goQuote(quoteIdx - 1)}
+                  >
+                    <Icon name="chevron-left" size={18} />
+                  </button>
+                </div>
+                <div className="qdots">
+                  {QUOTES.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-label={`Quote ${i + 1}`}
+                      aria-current={quoteIdx === i ? "true" : undefined}
+                      onClick={() => goQuote(i)}
+                    />
+                  ))}
+                </div>
+                <div className="arrows">
+                  <button
+                    type="button"
+                    aria-label="Next quote"
+                    onClick={() => goQuote(quoteIdx + 1)}
+                  >
+                    <Icon name="chevron-right" size={18} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* 8. BLOG / JOURNAL (Original Section 8) */}
       <section className="sec paper">
-        <div className="wrap">
-          <div ref={quotesRef} className="quotes" tabIndex={0} aria-label="What clients say">
-            {QUOTES.map((q, i) => (
-              <figure key={i} className="q" style={{ margin: 0 }}>
-                <Icon name="quote" size={28} />
-                <blockquote>{q.text}</blockquote>
-                <figcaption className="b-sm mut">{q.author}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="qnav">
-            <div className="arrows">
-              <button type="button" aria-label="Previous quote" onClick={() => goQuote(quoteIdx - 1)}>
-                <Icon name="chevron-left" size={18} />
-              </button>
-            </div>
-            <div className="qdots">
-              {QUOTES.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`Quote ${i + 1}`}
-                  aria-current={quoteIdx === i ? "true" : undefined}
-                  onClick={() => goQuote(i)}
-                />
-              ))}
-            </div>
-            <div className="arrows">
-              <button type="button" aria-label="Next quote" onClick={() => goQuote(quoteIdx + 1)}>
-                <Icon name="chevron-right" size={18} />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec">
         <div className="wrap">
           <div className="jr rv">
             <div className="jr__top">
