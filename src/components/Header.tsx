@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
 const NAV_ITEMS = [
+  { href: "/", label: "Home", key: "home" },
   { href: "/shop", label: "Shop", key: "shop" },
   { href: "/truck-branding", label: "Truck branding", key: "truck-branding" },
   { href: "/relief-tents", label: "Relief tents", key: "relief-tents" },
@@ -48,6 +49,7 @@ export function Header() {
   }, [open]);
 
   const isActive = (key: string) => {
+    if (key === "home") return pathname === "/" || pathname === "";
     if (key === "shop") return pathname.startsWith("/shop") || pathname.startsWith("/products");
     if (key === "blog") return pathname.startsWith("/blog");
     return pathname.startsWith(`/${key}`);

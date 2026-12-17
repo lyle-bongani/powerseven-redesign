@@ -143,41 +143,81 @@ export function HomeClient() {
 
   return (
     <>
-      {/* 1. HERO */}
-      <section className="split-hero">
-        <Link className="split-hero__p split-hero__p--txt" href="/truck-branding">
-          <img
-            src="/img/truck-option-1.jpg"
-            alt="Truck and trailers with a full elephant wrap"
-            loading="eager"
-          />
-        </Link>
-        <div className="split-hero__txt split-hero__txt--half rv">
-          <h1 className="d-xl">Power in Every Product. Built to Last.</h1>
-          <p className="b-lg">
-            From tents and covers to industrial solutions. Strength and durability you can count on.
-          </p>
-          <div className="row">
-            <Link className="ps-btn ps-btn--light" href="/shop">
-              Shop now <Icon name="arrow-right" size={16} />
-            </Link>
-            <Link className="ps-btn ps-btn--ghost" href="/contact">
-              Request a quote
-            </Link>
+      {/* 1. HERO (Single full-bleed bespoke editorial photograph) */}
+      <section
+        style={{
+          position: "relative",
+          minHeight: "clamp(560px, calc(100dvh - 114px), 880px)",
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "flex-end",
+          background: "var(--army-green-900)",
+        }}
+      >
+        <img
+          src="/img/hero-psc-custom.jpg"
+          alt="Power Seven Canvas olive safari tent and overland utility truck canopy in the Zimbabwean bushveld at golden hour"
+          loading="eager"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(95deg, rgba(20,24,8,0.86) 0%, rgba(20,24,8,0.52) 48%, rgba(20,24,8,0.12) 100%), linear-gradient(180deg, rgba(20,24,8,0.15) 0%, rgba(20,24,8,0.68) 100%)",
+            pointerEvents: "none",
+          }}
+        />
+        <div
+          className="wrap"
+          style={{
+            position: "relative",
+            zIndex: 2,
+            width: "100%",
+            paddingTop: "clamp(48px, 6cqi, 96px)",
+            paddingBottom: "clamp(40px, 5cqi, 72px)",
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: 24,
+            flexWrap: "wrap",
+          }}
+        >
+          <div
+            className="rv"
+            style={{
+              color: "var(--paper)",
+              display: "grid",
+              gap: 20,
+              maxWidth: 720,
+            }}
+          >
+            <h1 className="d-xl">Power in Every Product. Built to Last.</h1>
+            <p className="b-lg" style={{ maxWidth: "42ch", color: "#ffffffe0" }}>
+              From tents and covers to industrial solutions. Strength and durability you can count
+              on.
+            </p>
+            <div className="row">
+              <Link className="ps-btn ps-btn--light" href="/shop">
+                Shop now <Icon name="arrow-right" size={16} />
+              </Link>
+              <Link className="ps-btn ps-btn--ghost" href="/contact">
+                Request a quote
+              </Link>
+            </div>
           </div>
-        </div>
-        <Link className="split-hero__p split-hero__p--side" href="/products/safari-tents">
-          <img
-            src="/img/safari-tent-savanna.jpg"
-            alt="Safari tent on open grassland"
-            loading="eager"
-          />
-          <span className="split-hero__cap">
-            Safari Tents <Icon name="arrow-up-right" size={16} />
-          </span>
-        </Link>
-        <div className="split-hero__stamp">
-          <StampBadge />
+          <div className="hide-t" style={{ flexShrink: 0 }}>
+            <StampBadge />
+          </div>
         </div>
       </section>
 
