@@ -1,15 +1,28 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
-import { BLOG_POSTS } from "@/data/blog";
+import { BLOG_POSTS, type BlogPost } from "@/data/blog";
+import { fetchLiveBlogPosts } from "@/lib/products";
 
 const CATS = ["all", "Manufacturing", "Guides", "Community"] as const;
 
 export function BlogClient() {
+  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
   const [cat, setCat] = useState<string>("all");
-  const visible = BLOG_POSTS.filter((p) => cat === "all" || p.category === cat);
+
+  useEffect(() => {
+    let active = true;
+    fetchLiveBlogPosts().then((live) => {
+      if (active && live.length > 0) setPosts(live);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const visible = posts.filter((p) => cat === "all" || p.category === cat);
   const lead = visible[0];
   const rest = visible.slice(1);
 

@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Icon } from "./Icon";
-import { getProductImageSrc, STATIC_PRODUCTS, type Product } from "@/lib/products";
+import { DriveImage } from "./DriveImage";
+import {
+  fetchLiveProducts,
+  getProductImageSrc,
+  STATIC_PRODUCTS,
+  type Product,
+} from "@/lib/products";
 
 const SWATCHES = [
   { name: "Khaki", hex: "#b9a77c" },
@@ -15,10 +21,23 @@ const SWATCHES = [
 
 const SIZES = ["Standard", "Made to measure", "Custom fleet"] as const;
 
-export function ProductDetailClient({ product }: { product: Product }) {
+export function ProductDetailClient({ product: initialProduct }: { product: Product }) {
+  const [product, setProduct] = useState<Product>(initialProduct);
   const [colour, setColour] = useState(SWATCHES[0].name);
   const [size, setSize] = useState<string>(SIZES[0]);
   const [quoteOpen, setQuoteOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetchLiveProducts().then((live) => {
+      if (!active) return;
+      const match = live.find((x) => x.slug === initialProduct.slug);
+      if (match) setProduct(match);
+    });
+    return () => {
+      active = false;
+    };
+  }, [initialProduct.slug]);
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -114,20 +133,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 border: "1px solid var(--line-soft)",
               }}
             >
-              {primaryImg ? (
-                <img
-                  src={primaryImg}
-                  alt={product.name}
-                  loading="eager"
-                  referrerPolicy="no-referrer"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                />
-              ) : (
-                <div className="ph">
-                  <Icon name={product.icon || "package"} className="ps-icon ph__i" size={44} />
-                  <span className="ph__t">Custom made to order</span>
-                </div>
-              )}
+              <DriveImage
+                localPhoto={product.photo}
+                remoteUrl={product.rawDriveUrl || product.remoteImageUrl}
+                alt={product.name}
+                fallbackIcon={product.icon || "package"}
+                loading="eager"
+                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              />
               {product.badge && (
                 <span className={`ps-badge ps-badge--${product.badge[0]} ps-on-photo`}>
                   <Icon name={product.badge[1]} size={14} />

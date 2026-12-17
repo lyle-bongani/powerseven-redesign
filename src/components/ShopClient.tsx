@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Icon } from "./Icon";
+import { DriveImage } from "./DriveImage";
 import {
   CATEGORIES,
   fetchLiveProducts,
@@ -739,19 +740,13 @@ export function ShopClient() {
                             aspectRatio: "4 / 5",
                           }}
                         >
-                          {imgSrc ? (
-                            <img
-                              src={imgSrc}
-                              alt={p.name}
-                              loading="lazy"
-                              referrerPolicy="no-referrer"
-                            />
-                          ) : (
-                            <div className="ph">
-                              <Icon name={p.icon || "package"} className="ps-icon ph__i" size={32} />
-                              <span className="ph__t">Custom made to order</span>
-                            </div>
-                          )}
+                          <DriveImage
+                            localPhoto={p.photo}
+                            remoteUrl={p.rawDriveUrl || p.remoteImageUrl}
+                            alt={p.name}
+                            fallbackIcon={p.icon || "package"}
+                            loading="lazy"
+                          />
                           {p.badge && (
                             <span className={`ps-badge ps-badge--${p.badge[0]} ps-on-photo`}>
                               <Icon name={p.badge[1]} size={13} />
