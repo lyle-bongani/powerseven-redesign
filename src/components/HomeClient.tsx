@@ -363,11 +363,30 @@ export function HomeClient() {
       {/* 3. ABOUT PSC CANVAS & PVC (Original Section 3) */}
       <section className="sec deep">
         <div className="wrap">
-          <div className="ed" style={{ paddingTop: 0 }}>
+          <div className="ed" style={{ paddingTop: 0, alignItems: "start" }}>
             <div className="ed__l rv">
               <h2 className="d-md caps">About PSC Canvas &amp; PVC · Harare, Zimbabwe</h2>
               <Link className="lnk" href="/about" style={{ justifySelf: "start" }}>
                 About Power Seven <Icon name="arrow-right" size={16} />
+              </Link>
+              <Link
+                className="edimg"
+                href="/about"
+                style={{
+                  display: "block",
+                  marginTop: 12,
+                  aspectRatio: "16 / 10",
+                  borderRadius: "var(--radius-xs)",
+                }}
+              >
+                <img
+                  src="/img/home-about-hero.jpg"
+                  alt="Power Seven Canvas & PVC large-format manufacturing"
+                  loading="lazy"
+                />
+                <span className="edimg__cap">
+                  Printed and manufactured in house <Icon name="arrow-up-right" size={16} />
+                </span>
               </Link>
             </div>
             <div className="ed__r rv">
@@ -389,20 +408,6 @@ export function HomeClient() {
               </p>
             </div>
           </div>
-          <Link
-            className="edimg rv"
-            href="/about"
-            style={{ display: "block", marginTop: "clamp(32px, 4cqi, 56px)" }}
-          >
-            <img
-              src="/img/home-about-hero.jpg"
-              alt="Power Seven Canvas & PVC large-format manufacturing"
-              loading="lazy"
-            />
-            <span className="edimg__cap">
-              Printed and manufactured in house <Icon name="arrow-up-right" size={16} />
-            </span>
-          </Link>
         </div>
       </section>
 
