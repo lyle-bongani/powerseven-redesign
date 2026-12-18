@@ -76,7 +76,7 @@ export function Header() {
 
         <div className="bar">
           <div className="wrap bar__in">
-            <div className="row" style={{ gap: 0 }}>
+            <div className="bar__navigation">
               <button
                 type="button"
                 className="ibtn menu-btn"
@@ -107,15 +107,6 @@ export function Header() {
               <Link className="ibtn" href="/shop" aria-label="Search products">
                 <Icon name="search" size={20} />
               </Link>
-              <a
-                className="ibtn hide-t"
-                href="https://wa.me/263783836348"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp us"
-              >
-                <Icon name="message-circle" size={20} />
-              </a>
               <Link className="ps-btn ps-btn--ink ps-btn--sm hide-t" href="/contact">
                 Get a quote
               </Link>
