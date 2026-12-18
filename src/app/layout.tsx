@@ -38,7 +38,7 @@ const LOCAL_BUSINESS_JSONLD = {
   "@type": "LocalBusiness",
   name: "Power Seven Canvas & Industrial",
   url: "https://www.powerseven.co.zw/",
-  logo: "https://www.powerseven.co.zw/img/psc-logo.svg",
+  logo: "https://www.powerseven.co.zw/img/psc-logo.webp",
   image: "https://www.powerseven.co.zw/img/truck-full-wrap.jpg",
   foundingDate: "2002",
   description:
