@@ -23,8 +23,10 @@
   --logo-red: #df3338;
   --logo-yellow: #fff212;
   --logo-charcoal: #252323;
+  --psc-gradient: linear-gradient(135deg, #df3338 0%, #e96837 45%, #f29831 78%, #fbc92b 100%);
+  --psc-gradient-deep: linear-gradient(135deg, #b8252a 0%, #d94e26 52%, #e68a1e 100%);
   --whatsapp: #25d366;
-  --focus-ring: #111330;
+  --focus-ring: #3e4095;
   --shadow-float: 0 1px 2px #1113300f, 0 8px 24px #1113301f;
 }
 :root {
