@@ -107,7 +107,7 @@ export function Header() {
               <Link className="ibtn" href="/shop" aria-label="Search products">
                 <Icon name="search" size={20} />
               </Link>
-              <Link className="ps-btn ps-btn--ink ps-btn--sm hide-t" href="/contact">
+              <Link className="ps-btn header-quote ps-btn--sm hide-t" href="/contact">
                 Get a quote
               </Link>
             </div>

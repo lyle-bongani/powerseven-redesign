@@ -454,3 +454,41 @@ body.framed #frame{box-shadow:0 0 0 1px #0a0a0a1f}
 @media (prefers-reduced-motion: reduce){
   .totop,.tile__img img,.panel img,.acc .pm{transition:none}
 }
+
+
+/* Header quote action */
+.header-quote {
+  background: var(--psc-gradient);
+  color: #171323;
+  border-color: transparent;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.header-quote:hover {
+  background: var(--psc-gradient);
+  color: #171323;
+  filter: brightness(1.08);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header-quote {
+    animation: quote-pulse 2.6s ease-in-out infinite;
+  }
+  .header-quote:hover,
+  .header-quote:focus-visible {
+    animation-play-state: paused;
+  }
+  @keyframes quote-pulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgb(233 104 55 / 0);
+    }
+    45% {
+      transform: scale(1.035);
+      box-shadow: 0 0 0 7px rgb(233 104 55 / .18);
+    }
+    75% {
+      transform: scale(1);
+      box-shadow: 0 0 0 12px rgb(233 104 55 / 0);
+    }
+  }
+}
