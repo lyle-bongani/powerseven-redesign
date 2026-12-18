@@ -253,116 +253,103 @@ export function HomeClient() {
         </div>
       </div>
 
-      {/* 2. OUR PRODUCTS (Original Section 2) */}
-      <section className="sec paper">
+      {/* 2. OUR PRODUCTS (Minimalist Editorial Peeking Slider) */}
+      <section className="sec paper" style={{ overflow: "hidden" }}>
         <div className="wrap">
-          <div className="sechead rv">
-            <h2 className="d-md">Our Products</h2>
-            <p className="b-lg mut">
-              The leading provider of top-quality canvas and PVC products in Zimbabwe.
-            </p>
-          </div>
-
           <div
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))",
-              gap: "clamp(32px, 4cqi, 64px)",
-              alignItems: "start",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+              flexWrap: "wrap",
+              gap: 16,
+              marginBottom: "clamp(28px, 3.6cqi, 48px)",
             }}
           >
-            <div className="stack" style={{ gap: 0 }}>
-              {CORE_LINES.map((line, idx) => {
-                const isActive = idx === activeLineIdx;
-                return (
-                  <div
-                    key={line.title}
-                    className="rv"
-                    onMouseEnter={() => setActiveLineIdx(idx)}
-                    onFocus={() => setActiveLineIdx(idx)}
-                    style={{
-                      padding: "20px 16px",
-                      margin: "0 -16px",
-                      borderTop: "1px solid var(--line)",
-                      borderRadius: "var(--radius-xs)",
-                      background: isActive ? "var(--stone)" : "transparent",
-                      transition: "background 200ms var(--ease-standard)",
-                      display: "grid",
-                      gap: 8,
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        gap: 12,
-                      }}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setActiveLineIdx(idx)}
-                        className="h-md"
-                        style={{
-                          background: "none",
-                          border: 0,
-                          padding: 0,
-                          cursor: "pointer",
-                          textAlign: "left",
-                          color: isActive ? "var(--army-green)" : "var(--ink)",
-                        }}
-                      >
-                        {line.title}
-                      </button>
-                      <Link className="lnk" href={line.href}>
-                        View in shop <Icon name="arrow-right" size={16} />
-                      </Link>
-                    </div>
-                    <p className="b-sm mut">{line.description}</p>
-                  </div>
-                );
-              })}
-              <div style={{ paddingTop: 24, borderTop: "1px solid var(--line)" }}>
-                <Link className="ps-btn ps-btn--accent" href="/shop">
-                  View all products <Icon name="arrow-right" size={16} />
+            <div className="stack" style={{ gap: 8 }}>
+              <h2 className="h-lg" style={{ color: "var(--logo-navy)" }}>
+                Our Products
+              </h2>
+              <p className="b mut" style={{ maxWidth: "48ch" }}>
+                The leading provider of top-quality canvas and PVC products in Zimbabwe.
+              </p>
+            </div>
+            <Link className="ps-btn ps-btn--outline ps-btn--sm" href="/shop">
+              View all products <Icon name="arrow-right" size={15} />
+            </Link>
+          </div>
+
+          <style>{`
+            .prod-slider-grid {
+              display: grid;
+              grid-template-columns: minmax(0, 1fr);
+              gap: 32px;
+              align-items: center;
+            }
+            @media (min-width: 900px) {
+              .prod-slider-grid {
+                grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+                gap: clamp(32px, 5cqi, 72px);
+              }
+            }
+          `}</style>
+
+          <div className="prod-slider-grid rv">
+            {/* Left: Active Product Line Title, Copy & CTA */}
+            <div style={{ display: "grid", gap: 18, alignContent: "center" }}>
+              <h3
+                key={activeLine.title}
+                className="d-md"
+                style={{ fontWeight: 700, letterSpacing: "-0.035em" }}
+              >
+                {activeLine.title}
+              </h3>
+              <p className="b-lg mut" style={{ maxWidth: "34ch" }}>
+                {activeLine.description}
+              </p>
+              <div className="row" style={{ marginTop: 6, gap: 14 }}>
+                <Link className="ps-btn ps-btn--accent" href={activeLine.href}>
+                  View in shop <Icon name="arrow-right" size={16} />
                 </Link>
               </div>
+              <p className="cap mut" style={{ marginTop: 8, maxWidth: "36ch" }}>
+                Manufactured in our Bulawayo and Harare factories for transport, events,
+                agriculture, mining, and humanitarian relief.
+              </p>
             </div>
 
-            <div className="rv" style={{ display: "grid", gap: 14 }}>
-              <Link
-                href={activeLine.href}
-                style={{
-                  position: "relative",
-                  display: "block",
-                  borderRadius: "var(--radius-xs)",
-                  overflow: "hidden",
-                  background: "var(--stone-2)",
-                  aspectRatio: "4 / 3",
-                }}
-              >
-                <img
-                  key={activeLine.image}
-                  src={activeLine.image}
-                  alt={activeLine.alt}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  loading="lazy"
-                />
-                <span
-                  className="ps-badge ps-badge--material ps-on-photo"
-                  style={{ bottom: 16, top: "auto" }}
-                >
-                  {activeLine.title}
-                </span>
-              </Link>
-
+            {/* Right: Minimal Numeric Controls + Horizontal Peeking Cards */}
+            <div style={{ display: "grid", gap: 20, minWidth: 0 }}>
+              {/* Top Pagination: ← 01 02 03 04 05 → */}
               <div
                 style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-                  gap: 10,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 6,
                 }}
+                aria-label="Product showcase navigation"
               >
+                <button
+                  type="button"
+                  aria-label="Previous product"
+                  onClick={() =>
+                    setActiveLineIdx((i) => (i - 1 + CORE_LINES.length) % CORE_LINES.length)
+                  }
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: "var(--radius-xs)",
+                    border: "1px solid transparent",
+                    background: "transparent",
+                    color: "var(--ink)",
+                    display: "inline-grid",
+                    placeItems: "center",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Icon name="chevron-left" size={18} />
+                </button>
+
                 {CORE_LINES.map((line, idx) => {
                   const selected = idx === activeLineIdx;
                   return (
@@ -370,39 +357,131 @@ export function HomeClient() {
                       key={line.title}
                       type="button"
                       onClick={() => setActiveLineIdx(idx)}
-                      onMouseEnter={() => setActiveLineIdx(idx)}
-                      aria-label={`Show ${line.title} photo`}
-                      aria-pressed={selected}
+                      aria-label={`Show ${line.title}`}
+                      aria-current={selected ? "true" : undefined}
                       style={{
-                        padding: 0,
-                        border: selected ? "2px solid var(--army-green)" : "1px solid var(--line)",
+                        minWidth: 34,
+                        height: 34,
+                        padding: "0 8px",
                         borderRadius: "var(--radius-xs)",
-                        overflow: "hidden",
-                        background: "var(--stone-2)",
-                        aspectRatio: "1 / 1",
+                        border: selected
+                          ? "1px solid var(--logo-navy)"
+                          : "1px solid transparent",
+                        background: selected ? "var(--stone-2)" : "transparent",
+                        color: selected ? "var(--logo-navy)" : "var(--ink-muted)",
+                        fontSize: 13,
+                        fontWeight: selected ? 600 : 400,
                         cursor: "pointer",
                       }}
                     >
-                      <img
-                        src={line.image}
-                        alt={line.alt}
-                        loading="lazy"
-                        style={{
-                          width: "100%",
-                          height: "100%",
-                          objectFit: "cover",
-                          opacity: selected ? 1 : 0.72,
-                        }}
-                      />
+                      {String(idx + 1).padStart(2, "0")}
                     </button>
                   );
                 })}
+
+                <button
+                  type="button"
+                  aria-label="Next product"
+                  onClick={() => setActiveLineIdx((i) => (i + 1) % CORE_LINES.length)}
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: "var(--radius-xs)",
+                    border: "1px solid transparent",
+                    background: "transparent",
+                    color: "var(--ink)",
+                    display: "inline-grid",
+                    placeItems: "center",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Icon name="chevron-right" size={18} />
+                </button>
               </div>
 
-              <p className="b-sm mut">
-                Manufactured in our Bulawayo and Harare factories for transport, events,
-                agriculture, mining, and humanitarian relief.
-              </p>
+              {/* Peeking Horizontal Track */}
+              <div style={{ overflow: "hidden", marginRight: "-32px", paddingRight: "32px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 20,
+                    transform: `translateX(calc(-${activeLineIdx} * (min(310px, 76%) + 20px)))`,
+                    transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                >
+                  {CORE_LINES.map((line, idx) => {
+                    const isActive = idx === activeLineIdx;
+                    return (
+                      <div
+                        key={line.title}
+                        onClick={() => setActiveLineIdx(idx)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setActiveLineIdx(idx);
+                          }
+                        }}
+                        style={{
+                          flex: "0 0 min(310px, 76%)",
+                          cursor: "pointer",
+                          display: "grid",
+                          gap: 10,
+                          opacity: isActive ? 1 : 0.78,
+                          transition: "opacity 280ms ease",
+                        }}
+                      >
+                        <div
+                          style={{
+                            position: "relative",
+                            aspectRatio: "1 / 1",
+                            background: "var(--stone)",
+                            borderRadius: "var(--radius-xs)",
+                            border: isActive
+                              ? "2px solid var(--logo-navy)"
+                              : "1px solid var(--line-soft)",
+                            overflow: "hidden",
+                            padding: 14,
+                          }}
+                        >
+                          <img
+                            src={line.image}
+                            alt={line.alt}
+                            loading="lazy"
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "contain",
+                            }}
+                          />
+                        </div>
+                        <div
+                          style={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: 8,
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontSize: 14,
+                              fontWeight: isActive ? 600 : 500,
+                              color: isActive ? "var(--logo-navy)" : "var(--ink)",
+                            }}
+                          >
+                            {line.title}
+                          </span>
+                          <span className="cap mut">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </div>
