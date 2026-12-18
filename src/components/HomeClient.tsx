@@ -173,7 +173,7 @@ export function HomeClient() {
             position: "absolute",
             inset: 0,
             background:
-              "linear-gradient(95deg, rgba(20,24,8,0.86) 0%, rgba(20,24,8,0.52) 48%, rgba(20,24,8,0.12) 100%), linear-gradient(180deg, rgba(20,24,8,0.15) 0%, rgba(20,24,8,0.68) 100%)",
+              "linear-gradient(95deg, rgba(17,19,48,0.88) 0%, rgba(17,19,48,0.54) 48%, rgba(17,19,48,0.14) 100%), linear-gradient(180deg, rgba(17,19,48,0.15) 0%, rgba(17,19,48,0.72) 100%)",
             pointerEvents: "none",
           }}
         />
@@ -676,7 +676,7 @@ export function HomeClient() {
                         position: "absolute",
                         inset: "auto 0 0 0",
                         padding: "10px 12px",
-                        background: "linear-gradient(180deg, transparent, #141808e6)",
+                        background: "linear-gradient(180deg, transparent, #111330e6)",
                         color: "var(--paper)",
                         fontSize: 13,
                         fontWeight: 500,

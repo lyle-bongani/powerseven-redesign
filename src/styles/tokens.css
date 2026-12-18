@@ -1,31 +1,31 @@
-/* Power Seven — generated from tokens.json */
+/* Power Seven — Logo-Derived Brand Palette (#3E4095 Navy, #DF3338 Crimson, #E96837 Orange, #FBC92B Gold, #252323 Charcoal) */
 :root, [data-theme="light"] {
   --army-white: #fafafa;
-  --stone: #f3f3ee;
-  --stone-2: #e8e9e0;
+  --stone: #f5f6fa;
+  --stone-2: #eaecf4;
   --paper: #ffffff;
-  --army-green-50: #f2f4ed;
-  --army-green-100: #e4e9db;
-  --army-green-200: #c9d3b7;
-  --army-green-300: #a3b386;
-  --army-green-light: #6b7b2e;
-  --army-green: #4b5320;
-  --army-green-dark: #3d461a;
-  --army-green-700: #2f3614;
-  --army-green-800: #21270e;
-  --army-green-900: #141808;
-  --ink: #0a0a0a;
-  --ink-muted: #0a0a0aa6;
-  --ember: #c2410c;
-  --flame: #ea580c;
-  --amber: #f59e0b;
+  --army-green-50: #f2f3fa;
+  --army-green-100: #e1e3f4;
+  --army-green-200: #c7cbeb;
+  --army-green-300: #9da3de;
+  --army-green-light: #5a5cb0;
+  --army-green: #3e4095;
+  --army-green-dark: #2f3178;
+  --army-green-700: #272a6b;
+  --army-green-800: #1a1d4a;
+  --army-green-900: #111330;
+  --ink: #171821;
+  --ink-muted: #171821a6;
+  --ember: #c82328;
+  --flame: #e96837;
+  --amber: #fbc92b;
   --logo-navy: #3e4095;
   --logo-red: #df3338;
   --logo-yellow: #fff212;
   --logo-charcoal: #252323;
   --whatsapp: #25d366;
-  --focus-ring: #141808;
-  --shadow-float: 0 1px 2px #1418080f, 0 8px 24px #1418081a;
+  --focus-ring: #111330;
+  --shadow-float: 0 1px 2px #1113300f, 0 8px 24px #1113301f;
 }
 :root {
   --space-1: 4px;

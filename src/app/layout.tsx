@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4b5320",
+  themeColor: "#3e4095",
 };
 
 const LOCAL_BUSINESS_JSONLD = {
