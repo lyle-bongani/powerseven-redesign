@@ -50,7 +50,7 @@ export function Footer() {
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
               <span className="ft__logo">
-                <img src="/img/psc-logo.svg" alt="Power Seven Canvas" />
+                <img src="/img/psc-logo.webp" alt="Power Seven Canvas" />
               </span>
               <span
                 aria-hidden="true"

@@ -100,7 +100,7 @@ export function Header() {
             </div>
 
             <Link href="/" className="logo" aria-label="Power Seven Canvas, home">
-              <img src="/img/psc-logo.svg" alt="Power Seven Canvas" />
+              <img src="/img/psc-logo.webp" alt="Power Seven Canvas" />
             </Link>
 
             <div className="bar__r">
@@ -183,7 +183,7 @@ export function Header() {
               style={{ display: "inline-flex", alignItems: "center" }}
             >
               <img
-                src="/img/psc-logo.svg"
+                src="/img/psc-logo.webp"
                 alt="Power Seven Canvas"
                 style={{ height: 48, width: "auto" }}
               />

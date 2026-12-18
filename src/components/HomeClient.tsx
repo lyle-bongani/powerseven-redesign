@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DriveImage } from "./DriveImage";
 import { Icon } from "./Icon";
 import { StampBadge } from "./StampBadge";
 import { CompareSlider } from "./CompareSlider";
 import { ProductCard } from "./ProductCard";
-import { STATIC_PRODUCTS } from "@/lib/products";
+import { STATIC_PRODUCTS, fetchLiveProducts, getProductImageSrc, type Product } from "@/lib/products";
 import { BLOG_POSTS } from "@/data/blog";
 
 const CORE_LINES = [
@@ -115,7 +116,16 @@ export function HomeClient() {
   const [quoteIdx, setQuoteIdx] = useState(0);
   const quotesRef = useRef<HTMLDivElement>(null);
 
-  const activeLine = CORE_LINES[activeLineIdx];
+  const [allProducts, setAllProducts] = useState<Product[]>(STATIC_PRODUCTS);
+  useEffect(() => {
+    let on = true;
+    fetchLiveProducts().then((live) => { if (on && live.length) setAllProducts(live); });
+    return () => { on = false; };
+  }, []);
+  const SLIDES = allProducts
+    .filter((p) => Boolean(getProductImageSrc(p)))
+    .map((p) => ({ title: p.name, description: p.short || p.cats.join(" · "), href: `/products/${p.slug}`, alt: p.name, product: p }));
+  const activeLine = SLIDES[Math.min(activeLineIdx, Math.max(0, SLIDES.length - 1))] || SLIDES[0];
 
   const bySlug = new Map(STATIC_PRODUCTS.map((p) => [p.slug, p]));
   const activeProducts = TAB_SLUGS[tab]
@@ -333,7 +343,7 @@ export function HomeClient() {
                   type="button"
                   aria-label="Previous product"
                   onClick={() =>
-                    setActiveLineIdx((i) => (i - 1 + CORE_LINES.length) % CORE_LINES.length)
+                    setActiveLineIdx((i) => (i - 1 + SLIDES.length) % SLIDES.length)
                   }
                   style={{
                     width: 34,
@@ -350,39 +360,12 @@ export function HomeClient() {
                   <Icon name="chevron-left" size={18} />
                 </button>
 
-                {CORE_LINES.map((line, idx) => {
-                  const selected = idx === activeLineIdx;
-                  return (
-                    <button
-                      key={line.title}
-                      type="button"
-                      onClick={() => setActiveLineIdx(idx)}
-                      aria-label={`Show ${line.title}`}
-                      aria-current={selected ? "true" : undefined}
-                      style={{
-                        minWidth: 34,
-                        height: 34,
-                        padding: "0 8px",
-                        borderRadius: "var(--radius-xs)",
-                        border: selected
-                          ? "1px solid var(--logo-navy)"
-                          : "1px solid transparent",
-                        background: selected ? "var(--stone-2)" : "transparent",
-                        color: selected ? "var(--logo-navy)" : "var(--ink-muted)",
-                        fontSize: 13,
-                        fontWeight: selected ? 600 : 400,
-                        cursor: "pointer",
-                      }}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </button>
-                  );
-                })}
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--logo-navy)", padding: "0 8px" }}>{String(activeLineIdx + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}</span>
 
                 <button
                   type="button"
                   aria-label="Next product"
-                  onClick={() => setActiveLineIdx((i) => (i + 1) % CORE_LINES.length)}
+                  onClick={() => setActiveLineIdx((i) => (i + 1) % SLIDES.length)}
                   style={{
                     width: 34,
                     height: 34,
@@ -409,7 +392,7 @@ export function HomeClient() {
                     transition: "transform 480ms cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
                 >
-                  {CORE_LINES.map((line, idx) => {
+                  {SLIDES.map((line, idx) => {
                     const isActive = idx === activeLineIdx;
                     return (
                       <div
@@ -445,16 +428,7 @@ export function HomeClient() {
                             padding: 14,
                           }}
                         >
-                          <img
-                            src={line.image}
-                            alt={line.alt}
-                            loading="lazy"
-                            style={{
-                              width: "100%",
-                              height: "100%",
-                              objectFit: "contain",
-                            }}
-                          />
+                          <DriveImage localPhoto={line.product.photo} remoteUrl={line.product.rawDriveUrl || line.product.remoteImageUrl} alt={line.alt} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
                         </div>
                         <div
                           style={{

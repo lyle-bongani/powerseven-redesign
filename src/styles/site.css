@@ -194,7 +194,18 @@ body.framed #frame{box-shadow:0 0 0 1px #0a0a0a1f}
 .cmp{position:relative;aspect-ratio:16/10;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;background:var(--stone-2)}
 .cmp--wide{aspect-ratio:21/9}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cmp__over{clip-path:inset(0 50% 0 0)}
+/* Reveal the selected livery inside the draggable comparison. */
+.cmp__branded { position: absolute; inset: 0; pointer-events: none; }
+.cmp__active { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .cmp__active[data-revealing="true"] {
+    animation: branding-wipe 800ms cubic-bezier(.24,.65,.32,1) both;
+  }
+  @keyframes branding-wipe {
+    from { clip-path: polygon(0 0, -8% 0, 0 100%, 0 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 108% 100%, 0 100%); }
+  }
+}
 .cmp__line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--paper);transform:translateX(-1px)}
 .cmp__knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:var(--shadow-float);cursor:ew-resize}
 .cmp .ps-on-photo{z-index:2}

@@ -28,6 +28,7 @@ export function CompareSlider({
   showToggle?: boolean;
 }) {
   const [mode, setMode] = useState<BrandingMode>("full-wrap");
+  const [revealing, setRevealing] = useState(false);
   const [pct, setPct] = useState(50);
   const boxRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -60,7 +61,11 @@ export function CompareSlider({
                 type="button"
                 className={`ps-btn ps-btn--sm ${on ? "ps-btn--accent" : "ps-btn--outline"}`}
                 aria-pressed={on}
-                onClick={() => setMode(opt.key)}
+                onClick={() => {
+                  if (on) return;
+                  setRevealing(true);
+                  setMode(opt.key);
+                }}
               >
                 {opt.label}
               </button>
@@ -74,6 +79,7 @@ export function CompareSlider({
         className={`cmp${wide ? " cmp--wide" : ""}`}
         style={{ touchAction: "none" }}
         onPointerDown={(e) => {
+          setRevealing(false);
           dragging.current = true;
           try {
             e.currentTarget.setPointerCapture(e.pointerId);
@@ -96,15 +102,21 @@ export function CompareSlider({
           loading="eager"
           draggable={false}
         />
-        <img
-          key={active.key}
-          className="cmp__over"
-          src={active.image}
-          alt={active.alt}
-          loading="eager"
-          draggable={false}
-          style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}
-        />
+        <div className="cmp__branded" style={{ clipPath: `inset(0 ${100 - pct}% 0 0)` }}>
+          {OPTIONS.map((option) => (
+            <img
+              key={option.key}
+              src={option.image}
+              alt={mode === option.key ? option.alt : ""}
+              className={mode === option.key ? "cmp__active" : undefined}
+              data-revealing={mode === option.key && revealing}
+              onAnimationEnd={() => {
+                if (mode === option.key) setRevealing(false);
+              }}
+              draggable={false}
+            />
+          ))}
+        </div>
         <span className="ps-badge ps-badge--custom ps-on-photo">
           <Icon name="printer" size={14} />
           PSC Branded · {active.label}
@@ -122,6 +134,10 @@ export function CompareSlider({
             aria-valuemax={100}
             aria-valuenow={pct}
             onKeyDown={(e) => {
+              if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                e.preventDefault();
+                setRevealing(false);
+              }
               if (e.key === "ArrowLeft") setPct((v) => Math.max(2, v - 5));
               if (e.key === "ArrowRight") setPct((v) => Math.min(98, v + 5));
             }}
